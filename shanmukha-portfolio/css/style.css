@@ -4942,6 +4942,16 @@ body.app-mode .animate-6 { animation-duration: 0.62s; animation-delay: 0.18s; }
   line-height: 1.2;
 }
 
+.project-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.project-title-link:hover {
+  color: var(--primary-color);
+}
+
 .project-gallery-tagline {
   font-size: 0.84rem;
   font-weight: 600;
