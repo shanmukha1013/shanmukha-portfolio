@@ -1,43 +1,111 @@
 /**
- * MSR Portfolio — Phase 1 iOS-Inspired Application Controller
- * Modular view switching, sliding pill indicators, typing animation, and EmailJS contact flow.
+ * MSR Portfolio — Liquid Glass Application Controller
+ * Handles view routing, sliding pill indicators, headline animation,
+ * skills category filtering, project detail sheet, copy email, and EmailJS.
  */
 document.addEventListener('DOMContentLoaded', () => {
   const VIEW_ORDER = ['hero', 'about', 'skills', 'projects', 'journey', 'contact'];
   const VIEW_ALIASES = { home: 'hero' };
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  const PROJECT_DETAILS = {
+    forreal: {
+      title: 'ForReal',
+      subtitle: 'Social Debate & Discussion Platform',
+      domain: 'Social Debate Platform',
+      metric: '50+ Live Users',
+      description:
+        'A social debate platform built to enable users to create discussions around real-world topics, present opposing viewpoints, and participate in structured debates.',
+      highlights: [
+        'Built and launched a social debate platform with 50+ live users for structured real-world discussions.',
+        'Developed an interactive debate experience with customizable debate sides and live voting.',
+        'Implemented evidence-backed arguments and threaded discussions.',
+        'Added real-time messaging and notifications using Socket.IO and JWT authentication.'
+      ],
+      tech: ['JavaScript', 'React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'JWT'],
+      liveUrl: 'https://for-real-eight.vercel.app/',
+      githubUrl: 'https://github.com/shanmukha1013/ForReal'
+    },
+    sidekick: {
+      title: 'Sidekick',
+      subtitle: 'Two-Sided Part-Time Job Marketplace',
+      domain: 'Two-Sided Marketplace',
+      metric: 'Geospatial Search',
+      description:
+        'A marketplace connecting job seekers and employers through a unified platform for discovering opportunities, publishing paid tasks, and managing the hiring lifecycle.',
+      highlights: [
+        'Engineered unified seeker and employer accounts supporting task publishing, applications, and complete hiring workflows.',
+        'Implemented location-based job discovery using interactive Leaflet maps, OpenStreetMap, geolocation, and geospatial search.',
+        'Built skill-based job recommendations, application tracking, and employer hiring pipelines.',
+        'Integrated application-scoped messaging with Next.js frontend and Python FastAPI backend.'
+      ],
+      tech: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'MongoDB', 'JWT', 'Leaflet', 'OpenStreetMap'],
+      liveUrl: 'https://sidekick-sand-eight.vercel.app/',
+      githubUrl: 'https://github.com/shanmukha1013/sidekick'
+    },
+    'wisein-rag': {
+      title: 'WiseIN RAG Chatbot',
+      subtitle: 'AI-Powered RAG Customer Support Chatbot',
+      domain: 'Applied AI & Hybrid RAG',
+      metric: '3,716 Indexed Chunks',
+      description:
+        'An AI-powered customer support system developed using an 80-topic WiseIN knowledge base and hybrid retrieval architecture.',
+      highlights: [
+        'Engineered hybrid retrieval across an 80-topic WiseIN knowledge base (3,716 indexed chunks).',
+        'Combined local ONNX-based embeddings, BM25 keyword search, and Reciprocal Rank Fusion (RRF) for context-aware retrieval.',
+        'Built streaming Groq LLM responses with automatic model failover, conversation history, and source references.',
+        'Developed a JWT-protected admin console for analytics, transcript review, support-ticket tracking, and live knowledge-base publishing.'
+      ],
+      tech: ['Python', 'FastAPI', 'Groq API', 'RAG', 'ONNX Runtime', 'BM25', 'NumPy', 'SQLAlchemy', 'PostgreSQL', 'JavaScript'],
+      liveUrl: 'https://wisein-ai-chatbot.vercel.app/',
+      githubUrl: 'https://github.com/shanmukha1013/wisein-ai-chatbot'
+    },
+    'wisein-eas': {
+      title: 'WiseIN Email Automation System',
+      subtitle: 'Bulk Email Automation & Campaign Management System (EAS)',
+      domain: 'Campaign Infrastructure',
+      metric: '~5.6s / 5,000 Recipients',
+      description:
+        'A backend-driven email automation platform designed to support recipient segmentation, personalized campaigns, scheduling, and reliable email dispatch.',
+      highlights: [
+        'Engineered a PostgreSQL-backed job queue with recipient validation, duplicate prevention, quota-aware dispatch, exponential retry, and crash recovery.',
+        'Benchmarked bulk campaign processing at 5,000 recipients in approximately 5.6 seconds.',
+        'Built an admin Campaign Studio supporting CSV imports, recipient segmentation into groups, personalized composition, live previews, and scheduling.',
+        'Integrated Brevo webhooks for sending progress, delivery analytics, and automated unsubscribe/suppression handling.'
+      ],
+      tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Brevo API', 'Jinja2', 'Docker', 'JavaScript', 'HTML', 'CSS', 'Pytest'],
+      liveUrl: 'https://wisein-email-automation.onrender.com',
+      githubUrl: 'https://github.com/marellashanmukhareddy/wisein-email-automation'
+    }
+  };
+
   initLoader();
   initTypingHeadline();
   initAppRouter();
+  initSkillsFilter();
+  initProjectModal();
+  initCopyEmail();
   initContactForm();
 
-  /**
-   * Dismisses the boot loader briskly once initial DOM is ready.
-   */
   function initLoader() {
     const loader = document.getElementById('loader');
     if (!loader) return;
 
-    const delay = prefersReducedMotion.matches ? 100 : 550;
+    const delay = prefersReducedMotion.matches ? 80 : 480;
     window.setTimeout(() => {
       loader.classList.add('hidden');
     }, delay);
   }
 
-  /**
-   * Runs the hero typing headline effect while respecting reduced-motion settings.
-   */
   function initTypingHeadline() {
     const typingEl = document.getElementById('typing-text');
     if (!typingEl) return;
 
     const phrases = [
-      'Building Production AI Systems',
-      'Designing ML Infrastructure',
-      'Engineering Intelligent Products',
-      'Creating AI-Powered Applications',
-      'Building Software That Scales'
+      'Building Full-Stack Applications',
+      'Developing Applied AI Solutions',
+      'Engineering Intelligent Software',
+      'Turning Ideas Into Products'
     ];
 
     if (prefersReducedMotion.matches) {
@@ -54,26 +122,23 @@ document.addEventListener('DOMContentLoaded', () => {
       charIndex += isDeleting ? -1 : 1;
       typingEl.textContent = currentPhrase.substring(0, charIndex);
 
-      let nextDelay = isDeleting ? 30 : 60;
+      let nextDelay = isDeleting ? 28 : 56;
 
       if (!isDeleting && charIndex === currentPhrase.length) {
-        nextDelay = 2000;
+        nextDelay = 2100;
         isDeleting = true;
       } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         phraseIndex = (phraseIndex + 1) % phrases.length;
-        nextDelay = 450;
+        nextDelay = 420;
       }
 
       window.setTimeout(tick, nextDelay);
     };
 
-    window.setTimeout(tick, 700);
+    window.setTimeout(tick, 620);
   }
 
-  /**
-   * Initializes the viewport-locked application view switcher and sliding indicators.
-   */
   function initAppRouter() {
     const viewport = document.getElementById('app-viewport');
     if (!viewport) return;
@@ -153,7 +218,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const nextEl = viewElements.get(targetId);
 
-      // Tapping the already-active tab smoothly scrolls its internal container back to top (iOS pattern)
       if (targetId === currentView && animate) {
         const scrollArea = nextEl.querySelector('.app-view-scroll');
         if (scrollArea && scrollArea.scrollTop > 0) {
@@ -174,7 +238,6 @@ document.addEventListener('DOMContentLoaded', () => {
       clearPendingTimers();
       viewElements.forEach((el) => clearTransitionClasses(el));
 
-      // Reset incoming view scroll position before revealing
       const nextScroll = nextEl.querySelector('.app-view-scroll');
       if (nextScroll) nextScroll.scrollTop = 0;
 
@@ -197,7 +260,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Ensure only prev and next are visible during transition
       viewElements.forEach((el, id) => {
         if (id !== prevId && id !== targetId) {
           el.classList.remove('is-active');
@@ -222,10 +284,8 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     };
 
-    // Initial render without entrance transition flicker
     switchView(currentView, { updateHash: false, animate: false });
 
-    // Delegate clicks on all navigation triggers
     document.addEventListener('click', (event) => {
       const trigger = event.target.closest('[data-view], [data-view-target]');
       if (!trigger) return;
@@ -237,14 +297,15 @@ document.addEventListener('DOMContentLoaded', () => {
       switchView(target, { updateHash: true, animate: true });
     });
 
-    // Browser Back / Forward support
     window.addEventListener('hashchange', () => {
       const hashTarget = normalizeViewId(window.location.hash.replace('#', '')) || 'hero';
       switchView(hashTarget, { updateHash: false, animate: true });
     });
 
-    // Keyboard navigation between views (ArrowLeft / ArrowRight)
     document.addEventListener('keydown', (event) => {
+      const modal = document.getElementById('project-modal');
+      if (modal && modal.classList.contains('is-open')) return;
+
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
 
@@ -264,7 +325,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Keep sliding pill indicators aligned on resize, breakpoint shifts, & font load
     const resyncIndicators = () => {
       positionIndicator(desktopNav, desktopIndicator, '.app-nav-item.is-active');
       positionIndicator(mobileDock, mobileIndicator, '.mobile-dock-item.is-active');
@@ -288,9 +348,147 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /**
-   * Preserves existing EmailJS contact form submission and success state behavior.
-   */
+  function initSkillsFilter() {
+    const filterButtons = document.querySelectorAll('[data-skill-filter]');
+    const panels = document.querySelectorAll('.skill-glass-panel[data-skill-cat]');
+    if (!filterButtons.length || !panels.length) return;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const category = btn.dataset.skillFilter;
+
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        panels.forEach((panel) => {
+          const match = category === 'all' || panel.dataset.skillCat === category;
+          panel.classList.toggle('is-hidden-cat', !match);
+        });
+      });
+    });
+  }
+
+  function initProjectModal() {
+    const modal = document.getElementById('project-modal');
+    const closeBtn = document.getElementById('project-modal-close');
+    if (!modal || !closeBtn) return;
+
+    const domainEl = document.getElementById('modal-project-domain');
+    const metricEl = document.getElementById('modal-project-metric');
+    const titleEl = document.getElementById('modal-project-title');
+    const subtitleEl = document.getElementById('modal-project-subtitle');
+    const descEl = document.getElementById('modal-project-desc');
+    const highlightsEl = document.getElementById('modal-project-highlights');
+    const techEl = document.getElementById('modal-project-tech');
+    const actionsEl = document.getElementById('modal-project-actions');
+
+    const openModal = (projectId) => {
+      const data = PROJECT_DETAILS[projectId];
+      if (!data) return;
+
+      domainEl.textContent = data.domain;
+      metricEl.textContent = data.metric;
+      titleEl.textContent = data.title;
+      subtitleEl.textContent = data.subtitle;
+      descEl.textContent = data.description;
+
+      highlightsEl.innerHTML = '';
+      data.highlights.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        highlightsEl.appendChild(li);
+      });
+
+      techEl.innerHTML = '';
+      data.tech.forEach((t) => {
+        const span = document.createElement('span');
+        span.textContent = t;
+        techEl.appendChild(span);
+      });
+
+      actionsEl.innerHTML = `
+        <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass btn-glass-primary">
+          <span>Live Application</span> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+        <a href="${data.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass btn-glass-secondary">
+          <i class="devicon-github-original" aria-hidden="true"></i> <span>GitHub Repository</span>
+        </a>
+      `;
+
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      closeBtn.focus();
+    };
+
+    const closeModal = () => {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    };
+
+    document.addEventListener('click', (event) => {
+      const openTrigger = event.target.closest('[data-open-project]');
+      if (openTrigger) {
+        event.preventDefault();
+        openModal(openTrigger.dataset.openProject);
+      }
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+  }
+
+  function initCopyEmail() {
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (!copyBtn) return;
+
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.copyEmail;
+      if (!email) return;
+
+      const labelSpan = copyBtn.querySelector('span');
+      const iconEl = copyBtn.querySelector('i');
+      const originalText = labelSpan ? labelSpan.textContent : 'Copy';
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+
+        if (labelSpan) labelSpan.textContent = 'Copied!';
+        if (iconEl) iconEl.className = 'fas fa-check';
+        copyBtn.classList.add('is-copied');
+
+        window.setTimeout(() => {
+          if (labelSpan) labelSpan.textContent = originalText;
+          if (iconEl) iconEl.className = 'fas fa-copy';
+          copyBtn.classList.remove('is-copied');
+        }, 2000);
+      } catch (err) {
+        console.error('Copy email failed:', err);
+      }
+    });
+  }
+
   function initContactForm() {
     const contactForm = document.getElementById('contact-form');
     const formMessage = document.getElementById('form-message');
