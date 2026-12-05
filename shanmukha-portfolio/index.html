@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Marella Shanmukha Reddy - Data Analyst & ML Engineer. Computer Science Undergraduate Portfolio.">
   <title>Shanmukha Reddy | Data Analyst & ML Engineer</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 </head>
-<body>
+<body class="app-mode">
 
   <!-- Loader -->
   <div id="loader">
@@ -33,736 +33,809 @@
     </div>
   </div>
 
+  <!-- Application Shell -->
+  <div class="app-shell" id="app-shell">
 
+    <!-- Top Application Bar -->
+    <header id="navbar" class="app-topbar">
+      <div class="nav-container">
+        <a href="#hero" class="logo" data-view-target="hero" aria-label="MSR Shanmukha Home">
+          <span class="logo-msr">MS<span>R</span></span>
+          <span class="logo-divider">|</span>
+          <span class="logo-name">Shanmukha<span>.</span></span>
+        </a>
 
-  <!-- Progress Bar -->
-  <div id="progress-container"><div id="progress-bar"></div></div>
+        <!-- Desktop iOS Segmented Control Navigation -->
+        <nav class="app-nav-pill" id="desktop-nav" aria-label="Primary application navigation">
+          <div class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></div>
+          <a href="#hero" class="app-nav-item is-active" data-view="hero" aria-current="page">
+            <i class="fas fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+          </a>
+          <a href="#about" class="app-nav-item" data-view="about">
+            <i class="fas fa-user" aria-hidden="true"></i>
+            <span>About</span>
+          </a>
+          <a href="#skills" class="app-nav-item" data-view="skills">
+            <i class="fas fa-layer-group" aria-hidden="true"></i>
+            <span>Skills</span>
+          </a>
+          <a href="#projects" class="app-nav-item" data-view="projects">
+            <i class="fas fa-cubes" aria-hidden="true"></i>
+            <span>Projects</span>
+          </a>
+          <a href="#journey" class="app-nav-item" data-view="journey">
+            <i class="fas fa-compass" aria-hidden="true"></i>
+            <span>Journey</span>
+          </a>
+          <a href="#contact" class="app-nav-item" data-view="contact">
+            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+            <span>Contact</span>
+          </a>
+        </nav>
 
-  <!-- Navbar -->
-  <nav id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="logo">
-        <span class="logo-msr">MS<span>R</span></span>
-        <span class="logo-divider">|</span>
-        <span class="logo-name">Shanmukha<span>.</span></span>
-      </a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#journey" class="nav-link">Journey</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
+        <!-- Resume Actions -->
         <div class="nav-actions">
-        <a href="./marellashanmukharedresume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-resume btn-primary btn-sm hidden-mobile" aria-label="View Resume">
-          <i class="fas fa-eye" aria-hidden="true"></i> View Resume
-        </a>
-        <a href="./marellashanmukharedresume.pdf" download="Marella_Shanmukha_Reddy_Resume.pdf" class="btn btn-resume btn-outline btn-sm hidden-mobile" aria-label="Download Resume">
-          <i class="fas fa-download" aria-hidden="true"></i> Download Resume
-        </a>
-        <div class="hamburger" id="hamburger">
-          <div class="bar"></div>
-          <div class="bar"></div>
-          <div class="bar"></div>
+          <a href="./marellashanmukharedresume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-resume btn-primary btn-sm" aria-label="View Resume">
+            <i class="fas fa-eye" aria-hidden="true"></i>
+            <span class="btn-label-desktop">View Resume</span>
+            <span class="btn-label-mobile">Resume</span>
+          </a>
+          <a href="./marellashanmukharedresume.pdf" download="Marella_Shanmukha_Reddy_Resume.pdf" class="btn btn-resume btn-outline btn-sm" aria-label="Download Resume" title="Download Resume">
+            <i class="fas fa-download" aria-hidden="true"></i>
+            <span class="btn-label-desktop">Download Resume</span>
+          </a>
         </div>
       </div>
-    </div>
-  </nav>
+    </header>
 
-    <!-- Hero Section -->
-  <section id="hero" class="hero-section" aria-label="Hero section">
-    
-    <div class="container hero-container">
-      <div class="hero-content">
-        <div class="hero-greeting animate-1">Hi, I'm</div>
-        
-        <h1 class="hero-title animate-2">
-          <span class="name-primary">Marella</span><br>
-          <span class="name-accent">Shanmukha Reddy</span>
-        </h1>
+    <!-- Primary Application Viewport -->
+    <main id="app-viewport" class="app-viewport">
 
-        <div class="hero-typing-container animate-3">
-          <span id="typing-text" class="typing-text"></span><span class="typing-cursor">|</span>
-        </div>
-
-        <p class="hero-description animate-4">
-          Computer Science undergraduate passionate about building intelligent software, production ML infrastructure, and AI-powered products that solve real-world problems.
-        </p>
-
-        <div class="hero-brand-line animate-5">Where Ideas Become Products.</div>
-
-        <div class="hero-cta animate-6">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-          <a href="./marellashanmukharedresume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Resume</a>
-        </div>
-
-        <div class="hero-stats animate-7">
-          <div class="stat-item">
-            <span class="stat-number">7+</span>
-            <span class="stat-label">Products Built</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">20+</span>
-            <span class="stat-label">Repositories</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">35+</span>
-            <span class="stat-label">Technologies</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number" style="display: flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
-              <span style="color: var(--primary-color); font-size: 0.75em;">●</span> Available
-            </span>
-            <span class="stat-label" style="white-space: nowrap;">AI & ML Roles</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-visual animate-8">
-        <div class="blueprint-ring"></div>
-        <div class="image-wrapper">
-          <img src="images/mesangi.jpg" alt="Marella Shanmukha Reddy" class="profile-img" loading="eager" fetchpriority="high">
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <!-- About Section -->
-  <section id="about" class="section" style="padding-top: 8rem; padding-bottom: 8rem;">
-    <div class="container" style="max-width: 1050px; margin: 0 auto;">
-      <div class="section-header reveal">
-        <h2 class="section-title" style="text-align: left; margin-bottom: 0;">About <span class="highlight">Me</span></h2>
-      </div>
-      
-      <div class="about-content reveal" style="margin-top: 3rem;">
-        <p style="font-size: 1.25rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 4rem;">
-          I'm a Computer Science undergraduate who enjoys building software where Artificial Intelligence, Machine Learning, and Software Engineering come together. I focus on creating scalable, reliable, and intelligent products that solve meaningful real-world problems.
-        </p>
-
-                <h3 style="font-size: 1.75rem; font-family: var(--font-secondary); font-weight: 600; color: var(--text-primary); margin-bottom: 1.5rem;">Engineering Philosophy</h3>
-        <p style="font-size: 1.15rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
-          I believe great software isn't measured by the number of features it has, but by how effectively it solves real problems. Every project I build emphasizes clean architecture, scalability, reliability, and long-term maintainability.
-        </p>
-
-                <div class="about-grid">
-          <!-- Card 1 -->
-          <div class="about-card-v2">
-            <h4 class="about-title-v2">AI Engineering</h4>
-            <div class="about-list-v2">
-              <span class="about-list-item">LLM Applications</span>
-              <span class="about-list-item">RAG Systems</span>
-              <span class="about-list-item">AI Agents</span>
-              <span class="about-list-item">Prompt Engineering</span>
-            </div>
-          </div>
-          <!-- Card 2 -->
-          <div class="about-card-v2">
-            <h4 class="about-title-v2">Machine Learning</h4>
-            <div class="about-list-v2">
-              <span class="about-list-item">Model Training</span>
-              <span class="about-list-item">Production ML</span>
-              <span class="about-list-item">Model Evaluation</span>
-              <span class="about-list-item">Model Optimization</span>
-            </div>
-          </div>
-          <!-- Card 3 -->
-          <div class="about-card-v2">
-            <h4 class="about-title-v2">Software Engineering</h4>
-            <div class="about-list-v2">
-              <span class="about-list-item">Backend APIs</span>
-              <span class="about-list-item">Full Stack Applications</span>
-              <span class="about-list-item">Clean Architecture</span>
-              <span class="about-list-item">System Design</span>
-            </div>
-          </div>
-          <!-- Card 4 -->
-          <div class="about-card-v2">
-            <h4 class="about-title-v2">Currently Exploring</h4>
-            <div class="about-list-v2">
-              <span class="about-list-item">Production ML</span>
-              <span class="about-list-item">Distributed Systems</span>
-              <span class="about-list-item">Advanced System Design</span>
-              <span class="about-list-item">RAG Reliability</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="personal-brand-statement reveal" style="text-align: center; margin-top: 2rem;">
-          <p style="font-size: 1.5rem; font-weight: 500; color: var(--primary-color); letter-spacing: 0.02em; margin: 0;">Where Ideas Become Products.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <!-- Skills Section -->
-  <section id="skills" class="section" style="padding-top: 8rem; padding-bottom: 8rem;">
-    <div class="container" style="max-width: 1000px; margin: 0 auto;">
-      <div class="section-header reveal" style="text-align: left; margin-bottom: 4rem;">
-        <h2 class="section-title" style="margin-bottom: 0.5rem;">Engineering <span class="highlight">Stack</span></h2>
-        <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 600px;">The technologies I use to design, build, deploy, and continuously improve intelligent software systems.</p>
-      </div>
-
-      <div class="stack-grid reveal">
-        <!-- Programming Languages -->
-        <div class="stack-card">
-          <h3 class="stack-category">Programming Languages</h3>
-          <div class="stack-items">
-            <div class="stack-item"><i class="devicon-python-plain"></i> Python</div>
-            <div class="stack-item"><i class="devicon-javascript-plain"></i> JavaScript</div>
-            <div class="stack-item"><i class="fas fa-database"></i> SQL</div>
-          </div>
-        </div>
-
-        <!-- Frontend Development -->
-        <div class="stack-card">
-          <h3 class="stack-category">Frontend Development</h3>
-          <div class="stack-items">
-            <div class="stack-item"><i class="devicon-react-original"></i> React</div>
-            <div class="stack-item"><i class="devicon-nextjs-plain"></i> Next.js</div>
-            <div class="stack-item"><i class="devicon-tailwindcss-original"></i> Tailwind CSS</div>
-            <div class="stack-item"><i class="devicon-html5-plain"></i> HTML5</div>
-            <div class="stack-item"><i class="devicon-css3-plain"></i> CSS3</div>
-          </div>
-        </div>
-
-        <!-- Backend & APIs -->
-        <div class="stack-card">
-          <h3 class="stack-category">Backend & APIs</h3>
-          <div class="stack-items">
-            <div class="stack-item"><i class="devicon-nodejs-plain"></i> Node.js</div>
-            <div class="stack-item"><i class="devicon-express-original"></i> Express.js</div>
-            <div class="stack-item"><i class="devicon-fastapi-plain"></i> FastAPI</div>
-            <div class="stack-item"><i class="fas fa-network-wired"></i> REST APIs</div>
-          </div>
-        </div>
-
-        <!-- Artificial Intelligence & Machine Learning -->
-        <div class="stack-card">
-          <h3 class="stack-category">AI & Machine Learning</h3>
-          <div class="stack-items">
-            <div class="stack-item"><i class="devicon-numpy-plain"></i> NumPy</div>
-            <div class="stack-item"><i class="devicon-pandas-plain"></i> Pandas</div>
-            <div class="stack-item"><i class="devicon-scikitlearn-plain"></i> Scikit-learn</div>
-            <div class="stack-item"><i class="fas fa-comment-dots"></i> Prompt Engineering</div>
-            <div class="stack-item"><i class="fas fa-link"></i> LangChain</div>
-            <div class="stack-item"><i class="fas fa-search"></i> RAG</div>
-            <div class="stack-item"><i class="fas fa-cogs"></i> Feature Engineering</div>
-            <div class="stack-item"><i class="fas fa-chart-line"></i> Model Evaluation</div>
-          </div>
-        </div>
-
-        <!-- Databases & Infrastructure -->
-        <div class="stack-card">
-          <h3 class="stack-category">Databases & Infrastructure</h3>
-          <div class="stack-items">
-            <div class="stack-item"><i class="devicon-mongodb-plain"></i> MongoDB</div>
-            <div class="stack-item"><i class="devicon-postgresql-plain"></i> PostgreSQL</div>
-            <div class="stack-item"><i class="devicon-sqlite-plain"></i> SQLite</div>
-            <div class="stack-item"><i class="devicon-redis-plain"></i> Redis</div>
-            <div class="stack-item"><i class="devicon-docker-plain"></i> Docker</div>
-          </div>
-        </div>
-
-        <!-- Developer Tools -->
-        <div class="stack-card">
-          <h3 class="stack-category">Developer Tools</h3>
-          <div class="stack-items">
-            <div class="stack-item"><i class="devicon-git-plain"></i> Git</div>
-            <div class="stack-item"><i class="devicon-github-original"></i> GitHub</div>
-            <div class="stack-item"><i class="devicon-vscode-plain"></i> VS Code</div>
-            <div class="stack-item"><i class="devicon-jupyter-plain"></i> Jupyter Notebook</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-      <!-- Projects Section -->
-  <section id="projects" class="section" style="padding-top: 8rem; padding-bottom: 8rem;">
-    <div class="container" style="max-width: 1200px; margin: 0 auto;">
-      
-      <div class="section-header reveal" style="text-align: left; margin-bottom: 4rem;">
-        <h2 class="section-title" style="margin-bottom: 0.5rem; font-size: 2.5rem;">Featured <span class="highlight">Projects</span></h2>
-        <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 600px;">A collection of products focused on solving real problems using software, artificial intelligence, and machine learning.</p>
-      </div>
-
-      <div class="projects-grid reveal">
-        <!-- PunchStart -->
-        <div class="product-card">
-          <div class="product-logo">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
-              <path d="M16 12H26C30.4183 12 34 15.5817 34 20C34 24.4183 30.4183 28 26 28H22V36H16V12Z" fill="var(--primary-color)" />
-            </svg>
-          </div>
-          <h3 class="product-title">PunchStart</h3>
-          <div class="product-category">AI Startup Validation Platform</div>
-          <p class="product-description">
-            Have a startup idea?<br><br>
-            PunchStart helps you validate it before spending months building it. Get AI-powered competitor research, market insights, business model evaluation, revenue opportunities, risks, and a practical execution roadmap.
-          </p>
-          <div class="product-features">
-            <div class="feature-title">Key Features</div>
-            <ul class="feature-list">
-              <li><i class="fas fa-check"></i> Startup Validation</li>
-              <li><i class="fas fa-check"></i> Competitor Analysis</li>
-              <li><i class="fas fa-check"></i> Market Research</li>
-              <li><i class="fas fa-check"></i> Business Model Evaluation</li>
-            </ul>
-          </div>
-          <div class="product-actions">
-            <a href="https://start-punch.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span class="btn-text">Launch Application</span> <i class="fas fa-arrow-right"></i></a>
-            <a href="https://github.com/shanmukha1013/punchstart-ai" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
-          </div>
-        </div>
-
-        <!-- SideKick -->
-        <div class="product-card">
-          <div class="product-logo">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
-              <path d="M31.5 16C29.5 14 26.5 13 24 13C19.5 13 16 16.5 16 21C16 25 18 26.5 22.5 27.5C26 28.5 27 29.5 27 32C27 34.5 25 36 22.5 36C19.5 36 17 34.5 15.5 32.5L12 36C14.5 39.5 18.5 41 22.5 41C27.5 41 32 37.5 32 32C32 27.5 30 26 25 24.5C21.5 23.5 21 22.5 21 20.5C21 18.5 22.5 17 24.5 17C27 17 29 18 30.5 19.5L31.5 16Z" fill="var(--primary-color)" />
-            </svg>
-          </div>
-          <h3 class="product-title">SideKick</h3>
-          <div class="product-category">Part-Time Job Platform</div>
-          <p class="product-description">
-            Need help getting something done or looking for part-time work?<br><br>
-            SideKick lets people post part-time jobs, hire nearby workers, or apply for jobs—all from one simple platform.
-          </p>
-          <div class="product-features">
-            <div class="feature-title">Key Features</div>
-            <ul class="feature-list">
-              <li><i class="fas fa-check"></i> Post Jobs</li>
-              <li><i class="fas fa-check"></i> Apply for Jobs</li>
-              <li><i class="fas fa-check"></i> Manage Applications</li>
-              <li><i class="fas fa-check"></i> Local Hiring</li>
-            </ul>
-          </div>
-          <div class="product-actions">
-            <a href="https://sidekick-sand-eight.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span class="btn-text">Launch Application</span> <i class="fas fa-arrow-right"></i></a>
-            <a href="https://github.com/shanmukha1013/sidekick" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
-          </div>
-        </div>
-
-        <!-- ForReal -->
-        <div class="product-card">
-          <div class="product-logo">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
-              <path d="M14 16H34V28H22L16 34V28H14V16Z" stroke="var(--primary-color)" stroke-width="3" stroke-linejoin="round" />
-              <path d="M19 22H29" stroke="var(--primary-color)" stroke-width="3" stroke-linecap="round" />
-            </svg>
-          </div>
-          <h3 class="product-title">ForReal</h3>
-          <div class="product-category">Community Discussion Platform</div>
-          <p class="product-description">
-            Create communities, share posts, start discussions, follow people, and build meaningful conversations without the noise of traditional social media.
-          </p>
-          <div class="product-features">
-            <div class="feature-title">Key Features</div>
-            <ul class="feature-list">
-              <li><i class="fas fa-check"></i> Communities</li>
-              <li><i class="fas fa-check"></i> Discussions</li>
-              <li><i class="fas fa-check"></i> User Profiles</li>
-              <li><i class="fas fa-check"></i> Follow People</li>
-            </ul>
-          </div>
-          <div class="product-actions">
-            <a href="https://for-real-seven.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span class="btn-text">Launch Application</span> <i class="fas fa-arrow-right"></i></a>
-            <a href="https://github.com/shanmukha1013/ForReal" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
-          </div>
-        </div>
-
-        <!-- Flexy -->
-        <div class="product-card">
-          <div class="product-logo">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
-              <path d="M16 14H32V19H22V23H30V28H22V36H16V14Z" fill="var(--primary-color)" />
-              <circle cx="27" cy="31" r="3" fill="var(--primary-color)" />
-            </svg>
-          </div>
-          <h3 class="product-title">Flexy</h3>
-          <div class="product-category">Marketplace for Collectors</div>
-          <p class="product-description">
-            Buy, sell, and showcase collectibles while connecting with collectors who share the same passion.
-          </p>
-          <div class="product-features">
-            <div class="feature-title">Key Features</div>
-            <ul class="feature-list">
-              <li><i class="fas fa-check"></i> Buy & Sell</li>
-              <li><i class="fas fa-check"></i> Collections</li>
-              <li><i class="fas fa-check"></i> Collector Communities</li>
-              <li><i class="fas fa-check"></i> Discover Rare Items</li>
-            </ul>
-          </div>
-          <div class="product-actions">
-            <a href="https://flexy-peach.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span class="btn-text">Launch Application</span> <i class="fas fa-arrow-right"></i></a>
-            <a href="https://github.com/shanmukha1013/Flexy" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
-          </div>
-        </div>
-
-        <!-- Feature Store Pipeline -->
-        <div class="product-card">
-          <div class="product-logo">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
-              <rect x="14" y="14" width="8" height="8" rx="2" stroke="var(--primary-color)" stroke-width="2" />
-              <rect x="26" y="14" width="8" height="8" rx="2" stroke="var(--primary-color)" stroke-width="2" />
-              <rect x="20" y="26" width="8" height="8" rx="2" stroke="var(--primary-color)" stroke-width="2" />
-              <path d="M18 22V26H20" stroke="var(--primary-color)" stroke-width="2" />
-              <path d="M30 22V26H28" stroke="var(--primary-color)" stroke-width="2" />
-            </svg>
-          </div>
-          <h3 class="product-title">Feature Store Pipeline</h3>
-          <div class="product-category">Production ML Infrastructure</div>
-          <p class="product-description">
-            A centralized feature store that keeps training and production data consistent so machine learning models receive the same features everywhere.
-          </p>
-          <div class="product-features">
-            <div class="feature-title">Key Features</div>
-            <ul class="feature-list">
-              <li><i class="fas fa-check"></i> Online Feature Serving</li>
-              <li><i class="fas fa-check"></i> Offline Feature Store</li>
-              <li><i class="fas fa-check"></i> Training Consistency</li>
-              <li><i class="fas fa-check"></i> Real-time Features</li>
-            </ul>
-          </div>
-          <div class="product-actions">
-            <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
-          </div>
-        </div>
-
-        <!-- Model Optimization Pipeline -->
-        <div class="product-card">
-          <div class="product-logo">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
-              <path d="M24 12L34.3923 18V30L24 36L13.6077 30V18L24 12Z" stroke="var(--primary-color)" stroke-width="2" />
-              <circle cx="24" cy="24" r="4" fill="var(--primary-color)" />
-              <path d="M24 12V20" stroke="var(--primary-color)" stroke-width="2" />
-              <path d="M13.6077 30L19.5 26.5" stroke="var(--primary-color)" stroke-width="2" />
-              <path d="M34.3923 30L28.5 26.5" stroke="var(--primary-color)" stroke-width="2" />
-            </svg>
-          </div>
-          <h3 class="product-title">Model Optimization Pipeline</h3>
-          <div class="product-category">ML Optimization Framework</div>
-          <p class="product-description">
-            Automatically evaluates and optimizes machine learning models to improve inference speed, accuracy, and deployment efficiency.
-          </p>
-          <div class="product-features">
-            <div class="feature-title">Key Features</div>
-            <ul class="feature-list">
-              <li><i class="fas fa-check"></i> Hyperparameter Tuning</li>
-              <li><i class="fas fa-check"></i> Model Benchmarking</li>
-              <li><i class="fas fa-check"></i> Quantization</li>
-              <li><i class="fas fa-check"></i> Pruning</li>
-            </ul>
-          </div>
-          <div class="product-actions">
-            <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
-          </div>
-        </div>
-
-        <!-- Production RAG Reliability -->
-        <div class="product-card">
-          <div class="product-logo">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
-              <circle cx="18" cy="24" r="4" stroke="var(--primary-color)" stroke-width="2" />
-              <circle cx="30" cy="18" r="3" stroke="var(--primary-color)" stroke-width="2" />
-              <circle cx="30" cy="30" r="3" stroke="var(--primary-color)" stroke-width="2" />
-              <path d="M21.5 22L27 19" stroke="var(--primary-color)" stroke-width="2" />
-              <path d="M21.5 26L27 29" stroke="var(--primary-color)" stroke-width="2" />
-            </svg>
-          </div>
-          <h3 class="product-title">Production RAG Reliability</h3>
-          <div class="product-category">Enterprise RAG Platform</div>
-          <p class="product-description">
-            Improves Retrieval-Augmented Generation systems by evaluating retrieval quality, reducing hallucinations, and monitoring production reliability.
-          </p>
-          <div class="product-features">
-            <div class="feature-title">Key Features</div>
-            <ul class="feature-list">
-              <li><i class="fas fa-check"></i> Hallucination Detection</li>
-              <li><i class="fas fa-check"></i> Retrieval Evaluation</li>
-              <li><i class="fas fa-check"></i> Latency Monitoring</li>
-              <li><i class="fas fa-check"></i> Reliability Metrics</li>
-            </ul>
-          </div>
-          <div class="product-actions">
-            <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-    <!-- Journey / Timeline Section -->
-  <section id="journey" class="section" style="padding-top: 8rem; padding-bottom: 8rem;">
-    <div class="container" style="max-width: 900px; margin: 0 auto;">
-      <div class="section-header reveal" style="text-align: left; margin-bottom: 4rem;">
-        <h2 class="section-title" style="margin-bottom: 0.5rem; font-size: 2.5rem;">My <span class="highlight">Journey</span></h2>
-        <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 600px;">Every experience, every challenge, and every project has shaped the engineer I'm becoming.</p>
-      </div>
-
-      <div class="timeline-v2">
-        
-        <!-- School -->
-        <div class="timeline-item-v2 reveal">
-          <div class="timeline-icon-v2">
-            <i class="fas fa-graduation-cap"></i>
-          </div>
-          <div class="timeline-content-v2">
-            <span class="timeline-year-v2">School</span>
-            <h3 class="timeline-title-v2">Building My Foundation</h3>
-            <p class="timeline-desc-v2">
-              My school days taught me discipline, curiosity, and the habit of continuously learning new things. Even though I didn't know exactly what I wanted to become back then, those years helped me build the confidence to keep exploring and improving myself.
-            </p>
-          </div>
-        </div>
-
-        <!-- Intermediate -->
-        <div class="timeline-item-v2 reveal">
-          <div class="timeline-icon-v2">
-            <i class="fas fa-book-open"></i>
-          </div>
-          <div class="timeline-content-v2">
-            <span class="timeline-year-v2">Intermediate</span>
-            <h3 class="timeline-title-v2">Choosing My Direction</h3>
-            <p class="timeline-desc-v2">
-              During intermediate, I started thinking seriously about my future. Technology slowly caught my attention, and I realized I wanted to understand how software works and how ideas could become something people actually use.
-            </p>
-          </div>
-        </div>
-
-        <!-- 2023 -->
-        <div class="timeline-item-v2 reveal">
-          <div class="timeline-icon-v2">
-            <i class="fas fa-compass"></i>
-          </div>
-          <div class="timeline-content-v2">
-            <span class="timeline-year-v2">2023</span>
-            <h3 class="timeline-title-v2">Exploring the Real World</h3>
-            <p class="timeline-desc-v2">
-              My first year of engineering was all about exploring.<br><br>
-              I participated in IEEE events, NSS activities, technical workshops, and college events whenever I had the opportunity. More importantly, I found a great group of friends and seniors who were always learning something new. Being around them changed the way I looked at learning and encouraged me to explore beyond the classroom.
-            </p>
-          </div>
-        </div>
-
-        <!-- 2024 -->
-        <div class="timeline-item-v2 reveal">
-          <div class="timeline-icon-v2">
-            <i class="fas fa-lightbulb"></i>
-          </div>
-          <div class="timeline-content-v2">
-            <span class="timeline-year-v2">2024</span>
-            <h3 class="timeline-title-v2">Discovering Innovation</h3>
-            <p class="timeline-desc-v2">
-              This year completely changed my perspective.<br><br>
-              I became part of my college Innovation Hub, where I learned that every successful product begins with a simple idea.<br><br>
-              I learned a lot from seniors, mentors, and my teammates. We participated in hackathons, experimented with AI tools, built mini projects for college, and constantly shared ideas with each other. This was the year I stopped thinking only about writing code and started thinking about building products.
-            </p>
-          </div>
-        </div>
-
-        <!-- 2025 -->
-        <div class="timeline-item-v2 reveal">
-          <div class="timeline-icon-v2">
-            <i class="fas fa-rocket"></i>
-          </div>
-          <div class="timeline-content-v2">
-            <span class="timeline-year-v2">2025</span>
-            <h3 class="timeline-title-v2">Turning Ideas into Products</h3>
-            <p class="timeline-desc-v2">
-              This was one of the most memorable years of my college life.<br><br>
-              I became the captain of my college cricket team, which taught me leadership, teamwork, responsibility, and how to stay calm under pressure.<br><br>
-              At the same time, I finally started working on my own ideas instead of only building college assignments. Everything I had learned from the Innovation Hub, hackathons, and my seniors slowly turned into real products. Around this time, I also developed a strong interest in Machine Learning and started building PunchStart, my first AI-powered product.
-            </p>
-          </div>
-        </div>
-
-        <!-- 2026 -->
-        <div class="timeline-item-v2 reveal">
-          <div class="timeline-icon-v2">
-            <i class="fas fa-brain"></i>
-          </div>
-          <div class="timeline-content-v2">
-            <span class="timeline-year-v2">2026</span>
-            <h3 class="timeline-title-v2">Building My Future</h3>
-            <p class="timeline-desc-v2">
-              I started this year with a much clearer goal than ever before.<br><br>
-              Instead of simply learning new technologies, I began learning how real AI systems are designed and built.<br><br>
-              I'm actively preparing for placements, participating in hackathons to learn rather than just compete, exploring Machine Learning, production AI systems, and software architecture, and continuously challenging myself with bigger projects.<br><br>
-              Every month, I feel like I'm becoming a better engineer than I was before.
-            </p>
-          </div>
-        </div>
-
-        <!-- Future -->
-        <div class="timeline-item-v2 reveal">
-          <div class="timeline-icon-v2">
-            <i class="fas fa-flag"></i>
-          </div>
-          <div class="timeline-content-v2">
-            <span class="timeline-year-v2">The Journey Continues...</span>
-            <p class="timeline-desc-v2" style="margin-top: 1rem;">
-              I'm still in my final year, and I know this is only the beginning.<br><br>
-              My next goal is to work with experienced engineers, build AI products that solve real-world problems, and continue turning ideas into products that people genuinely enjoy using.
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="journey-quote reveal">
-        "Still learning. Still building. Still turning ideas into products."
-      </div>
-
-    </div>
-  </section>
-
-        <!-- Contact Section -->
-  <section id="contact" class="section" style="padding-top: 6rem; padding-bottom: 6rem;">
-    <div class="container" style="max-width: 1100px; margin: 0 auto;">
-      <div class="contact-grid-v4">
-        
-        <!-- Left Column -->
-        <div class="contact-left-v4 reveal">
-          <h2 class="contact-heading-v4">Let's Build Something <span class="highlight">Together.</span></h2>
-          <p class="contact-text-v4">
-            Whether you're looking for an AI Engineer, have an exciting product idea, or simply want to connect, I'd love to hear from you.
-          </p>
-          <p class="contact-text-v4">
-            I'm always happy to discuss Artificial Intelligence, Machine Learning, Software Engineering, startups, hackathons, internships, or exciting opportunities.
-          </p>
-          <div class="contact-brand-v4">
-            Where Ideas Become Products.
-          </div>
-        </div>
-
-        <!-- Right Column (Form Container) -->
-        <div class="contact-right-v4 reveal" id="contact-form-container">
-          <form class="contact-form-v3" id="contact-form" action="#" method="POST">
-            <div class="form-row-v3">
-              <div class="form-group-v3">
-                <input type="text" id="name" class="form-input-v3" required placeholder=" ">
-                <label for="name" class="form-label-v3">Name</label>
+      <!-- View 1: Home Dashboard -->
+      <section id="hero" class="section app-view hero-section is-active" data-view="hero" aria-label="Home">
+        <div class="app-view-scroll hero-view-scroll">
+          <div class="container hero-container">
+            <div class="hero-content">
+              <div class="hero-top-meta animate-1">
+                <span class="hero-greeting">Hi, I'm</span>
+                <span class="hero-role-chip">CS Undergraduate &bull; AI &amp; ML Engineer</span>
               </div>
-              <div class="form-group-v3">
-                <input type="email" id="email" class="form-input-v3" required placeholder=" ">
-                <label for="email" class="form-label-v3">Email</label>
+
+              <h1 class="hero-title animate-2">
+                <span class="name-primary">Marella</span>
+                <span class="name-accent">Shanmukha Reddy</span>
+              </h1>
+
+              <div class="hero-typing-container animate-3">
+                <span id="typing-text" class="typing-text"></span><span class="typing-cursor">|</span>
+              </div>
+
+              <p class="hero-description animate-4">
+                Computer Science undergraduate passionate about building intelligent software, production ML infrastructure, and AI-powered products that solve real-world problems.
+              </p>
+
+              <div class="hero-brand-line animate-5">Where Ideas Become Products.</div>
+
+              <div class="hero-cta animate-6">
+                <a href="#projects" class="btn btn-primary btn-app" data-view-target="projects">
+                  <i class="fas fa-cubes" aria-hidden="true"></i> View Projects
+                </a>
+                <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-app">
+                  <i class="devicon-github-original" aria-hidden="true"></i> GitHub
+                </a>
+                <a href="./marellashanmukharedresume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-app">
+                  <i class="fas fa-file-lines" aria-hidden="true"></i> Resume
+                </a>
+              </div>
+
+              <!-- Core Stack Snapshot -->
+              <div class="hero-tech-strip animate-7" aria-label="Core technologies">
+                <span class="hero-tech-label">Core Stack</span>
+                <div class="hero-tech-pills">
+                  <button type="button" class="tech-pill" data-view-target="skills"><i class="devicon-python-plain" aria-hidden="true"></i> Python</button>
+                  <button type="button" class="tech-pill" data-view-target="skills"><i class="devicon-react-original" aria-hidden="true"></i> React / Next.js</button>
+                  <button type="button" class="tech-pill" data-view-target="skills"><i class="devicon-fastapi-plain" aria-hidden="true"></i> FastAPI</button>
+                  <button type="button" class="tech-pill" data-view-target="skills"><i class="fas fa-link" aria-hidden="true"></i> LangChain &amp; RAG</button>
+                  <button type="button" class="tech-pill" data-view-target="skills"><i class="devicon-docker-plain" aria-hidden="true"></i> Docker</button>
+                  <button type="button" class="tech-pill tech-pill-more" data-view-target="skills">35+ Stack <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
               </div>
             </div>
-            <div class="form-group-v3">
-              <input type="text" id="subject" class="form-input-v3" required placeholder=" ">
-              <label for="subject" class="form-label-v3">Subject</label>
-            </div>
-            <div class="form-group-v3">
-              <textarea id="message" class="form-input-v3 form-textarea-v3" rows="5" required placeholder=" "></textarea>
-              <label for="message" class="form-label-v3">Message</label>
-            </div>
-            
-            <button type="submit" class="form-submit-v3" id="submit-btn">
-              <span class="btn-text">Send Message</span>
-              <i class="fas fa-paper-plane btn-icon"></i>
-            </button>
-            <div class="form-message" id="form-message" style="margin-top: 1rem; text-align: center; font-size: 0.95rem; font-weight: 500;"></div>
-          </form>
 
-          <!-- Success Card (Hidden by default) -->
-          <div class="success-card-v4" id="success-card" style="display: none; opacity: 0; transition: opacity 0.5s ease;">
-            <div class="success-icon-v4"><i class="fas fa-check"></i></div>
-            <h3 class="success-title-v4">Message Sent!</h3>
-            <p class="success-text-v4">
-              Thanks for reaching out.<br><br>
-              I've received your message and I'll get back to you as soon as possible.<br><br>
-              Have a great day!
-            </p>
+            <div class="hero-visual-column animate-8">
+              <div class="hero-visual">
+                <div class="blueprint-ring"></div>
+                <div class="image-wrapper">
+                  <img src="images/mesangi.jpg" alt="Marella Shanmukha Reddy" class="profile-img" loading="eager" fetchpriority="high">
+                </div>
+              </div>
+
+              <div class="hero-stats">
+                <div class="stat-item">
+                  <span class="stat-number">7+</span>
+                  <span class="stat-label">Products Built</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number">20+</span>
+                  <span class="stat-label">Repositories</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number">35+</span>
+                  <span class="stat-label">Technologies</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number stat-status">
+                    <span class="stat-dot-inline">●</span> Available
+                  </span>
+                  <span class="stat-label">AI &amp; ML Roles</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Explore Dashboard Modules -->
+            <div class="hero-explore-grid animate-7" aria-label="Explore portfolio sections">
+              <button type="button" class="hero-explore-tile" data-view-target="about">
+                <span class="tile-icon"><i class="fas fa-user" aria-hidden="true"></i></span>
+                <span class="tile-meta">
+                  <span class="tile-title">About</span>
+                  <span class="tile-sub">Philosophy &amp; Focus</span>
+                </span>
+              </button>
+              <button type="button" class="hero-explore-tile" data-view-target="skills">
+                <span class="tile-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+                <span class="tile-meta">
+                  <span class="tile-title">Skills</span>
+                  <span class="tile-sub">35+ Technologies</span>
+                </span>
+              </button>
+              <button type="button" class="hero-explore-tile" data-view-target="projects">
+                <span class="tile-icon"><i class="fas fa-cubes" aria-hidden="true"></i></span>
+                <span class="tile-meta">
+                  <span class="tile-title">Projects</span>
+                  <span class="tile-sub">7+ Products Built</span>
+                </span>
+              </button>
+              <button type="button" class="hero-explore-tile" data-view-target="journey">
+                <span class="tile-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+                <span class="tile-meta">
+                  <span class="tile-title">Journey</span>
+                  <span class="tile-sub">2023 – 2026 Story</span>
+                </span>
+              </button>
+              <button type="button" class="hero-explore-tile" data-view-target="contact">
+                <span class="tile-icon"><i class="fas fa-paper-plane" aria-hidden="true"></i></span>
+                <span class="tile-meta">
+                  <span class="tile-title">Contact</span>
+                  <span class="tile-sub">Let's Connect</span>
+                </span>
+              </button>
+            </div>
           </div>
         </div>
+      </section>
 
-      </div>
-    </div>
-  </section>
+      <!-- View 2: About -->
+      <section id="about" class="section app-view" data-view="about" aria-label="About" aria-hidden="true">
+        <div class="app-view-scroll">
+          <div class="container view-container-about">
+            <div class="section-header reveal">
+              <h2 class="section-title" style="text-align: left; margin-bottom: 0;">About <span class="highlight">Me</span></h2>
+            </div>
 
-  <!-- Minimal Footer -->
-  <footer class="footer-v4">
-    <div class="container text-center">
-      <p class="footer-copy-v4">© 2026 Marella Shanmukha Reddy</p>
-      <div class="footer-links-v4">
-        <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <span class="footer-dot-v4">•</span>
-        <a href="https://linkedin.com/in/shanmukha-reddy-marella" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
-      <p class="footer-credit-v4">Built with React • Designed & Developed by MSR</p>
-    </div>
-  </footer>
+            <div class="about-content reveal" style="margin-top: 2.25rem;">
+              <p style="font-size: 1.25rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 3rem;">
+                I'm a Computer Science undergraduate who enjoys building software where Artificial Intelligence, Machine Learning, and Software Engineering come together. I focus on creating scalable, reliable, and intelligent products that solve meaningful real-world problems.
+              </p>
+
+              <h3 style="font-size: 1.75rem; font-family: var(--font-secondary); font-weight: 600; color: var(--text-primary); margin-bottom: 1.5rem;">Engineering Philosophy</h3>
+              <p style="font-size: 1.15rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                I believe great software isn't measured by the number of features it has, but by how effectively it solves real problems. Every project I build emphasizes clean architecture, scalability, reliability, and long-term maintainability.
+              </p>
+
+              <div class="about-grid">
+                <!-- Card 1 -->
+                <div class="about-card-v2">
+                  <h4 class="about-title-v2">AI Engineering</h4>
+                  <div class="about-list-v2">
+                    <span class="about-list-item">LLM Applications</span>
+                    <span class="about-list-item">RAG Systems</span>
+                    <span class="about-list-item">AI Agents</span>
+                    <span class="about-list-item">Prompt Engineering</span>
+                  </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="about-card-v2">
+                  <h4 class="about-title-v2">Machine Learning</h4>
+                  <div class="about-list-v2">
+                    <span class="about-list-item">Model Training</span>
+                    <span class="about-list-item">Production ML</span>
+                    <span class="about-list-item">Model Evaluation</span>
+                    <span class="about-list-item">Model Optimization</span>
+                  </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="about-card-v2">
+                  <h4 class="about-title-v2">Software Engineering</h4>
+                  <div class="about-list-v2">
+                    <span class="about-list-item">Backend APIs</span>
+                    <span class="about-list-item">Full Stack Applications</span>
+                    <span class="about-list-item">Clean Architecture</span>
+                    <span class="about-list-item">System Design</span>
+                  </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="about-card-v2">
+                  <h4 class="about-title-v2">Currently Exploring</h4>
+                  <div class="about-list-v2">
+                    <span class="about-list-item">Production ML</span>
+                    <span class="about-list-item">Distributed Systems</span>
+                    <span class="about-list-item">Advanced System Design</span>
+                    <span class="about-list-item">RAG Reliability</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="personal-brand-statement reveal" style="text-align: center; margin-top: 2rem;">
+                <p style="font-size: 1.5rem; font-weight: 500; color: var(--primary-color); letter-spacing: 0.02em; margin: 0;">Where Ideas Become Products.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Skills -->
+      <section id="skills" class="section app-view" data-view="skills" aria-label="Skills" aria-hidden="true">
+        <div class="app-view-scroll">
+          <div class="container view-container-skills">
+            <div class="section-header reveal" style="text-align: left; margin-bottom: 3rem;">
+              <h2 class="section-title" style="margin-bottom: 0.5rem;">Engineering <span class="highlight">Stack</span></h2>
+              <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 600px;">The technologies I use to design, build, deploy, and continuously improve intelligent software systems.</p>
+            </div>
+
+            <div class="stack-grid reveal">
+              <!-- Programming Languages -->
+              <div class="stack-card">
+                <h3 class="stack-category">Programming Languages</h3>
+                <div class="stack-items">
+                  <div class="stack-item"><i class="devicon-python-plain"></i> Python</div>
+                  <div class="stack-item"><i class="devicon-javascript-plain"></i> JavaScript</div>
+                  <div class="stack-item"><i class="fas fa-database"></i> SQL</div>
+                </div>
+              </div>
+
+              <!-- Frontend Development -->
+              <div class="stack-card">
+                <h3 class="stack-category">Frontend Development</h3>
+                <div class="stack-items">
+                  <div class="stack-item"><i class="devicon-react-original"></i> React</div>
+                  <div class="stack-item"><i class="devicon-nextjs-plain"></i> Next.js</div>
+                  <div class="stack-item"><i class="devicon-tailwindcss-original"></i> Tailwind CSS</div>
+                  <div class="stack-item"><i class="devicon-html5-plain"></i> HTML5</div>
+                  <div class="stack-item"><i class="devicon-css3-plain"></i> CSS3</div>
+                </div>
+              </div>
+
+              <!-- Backend & APIs -->
+              <div class="stack-card">
+                <h3 class="stack-category">Backend &amp; APIs</h3>
+                <div class="stack-items">
+                  <div class="stack-item"><i class="devicon-nodejs-plain"></i> Node.js</div>
+                  <div class="stack-item"><i class="devicon-express-original"></i> Express.js</div>
+                  <div class="stack-item"><i class="devicon-fastapi-plain"></i> FastAPI</div>
+                  <div class="stack-item"><i class="fas fa-network-wired"></i> REST APIs</div>
+                </div>
+              </div>
+
+              <!-- Artificial Intelligence & Machine Learning -->
+              <div class="stack-card">
+                <h3 class="stack-category">AI &amp; Machine Learning</h3>
+                <div class="stack-items">
+                  <div class="stack-item"><i class="devicon-numpy-plain"></i> NumPy</div>
+                  <div class="stack-item"><i class="devicon-pandas-plain"></i> Pandas</div>
+                  <div class="stack-item"><i class="devicon-scikitlearn-plain"></i> Scikit-learn</div>
+                  <div class="stack-item"><i class="fas fa-comment-dots"></i> Prompt Engineering</div>
+                  <div class="stack-item"><i class="fas fa-link"></i> LangChain</div>
+                  <div class="stack-item"><i class="fas fa-search"></i> RAG</div>
+                  <div class="stack-item"><i class="fas fa-cogs"></i> Feature Engineering</div>
+                  <div class="stack-item"><i class="fas fa-chart-line"></i> Model Evaluation</div>
+                </div>
+              </div>
+
+              <!-- Databases & Infrastructure -->
+              <div class="stack-card">
+                <h3 class="stack-category">Databases &amp; Infrastructure</h3>
+                <div class="stack-items">
+                  <div class="stack-item"><i class="devicon-mongodb-plain"></i> MongoDB</div>
+                  <div class="stack-item"><i class="devicon-postgresql-plain"></i> PostgreSQL</div>
+                  <div class="stack-item"><i class="devicon-sqlite-plain"></i> SQLite</div>
+                  <div class="stack-item"><i class="devicon-redis-plain"></i> Redis</div>
+                  <div class="stack-item"><i class="devicon-docker-plain"></i> Docker</div>
+                </div>
+              </div>
+
+              <!-- Developer Tools -->
+              <div class="stack-card">
+                <h3 class="stack-category">Developer Tools</h3>
+                <div class="stack-items">
+                  <div class="stack-item"><i class="devicon-git-plain"></i> Git</div>
+                  <div class="stack-item"><i class="devicon-github-original"></i> GitHub</div>
+                  <div class="stack-item"><i class="devicon-vscode-plain"></i> VS Code</div>
+                  <div class="stack-item"><i class="devicon-jupyter-plain"></i> Jupyter Notebook</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 4: Projects -->
+      <section id="projects" class="section app-view" data-view="projects" aria-label="Projects" aria-hidden="true">
+        <div class="app-view-scroll">
+          <div class="container view-container-projects">
+
+            <div class="section-header reveal" style="text-align: left; margin-bottom: 3rem;">
+              <h2 class="section-title" style="margin-bottom: 0.5rem; font-size: 2.5rem;">Featured <span class="highlight">Projects</span></h2>
+              <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 600px;">A collection of products focused on solving real problems using software, artificial intelligence, and machine learning.</p>
+            </div>
+
+            <div class="projects-grid reveal">
+              <!-- PunchStart -->
+              <div class="product-card">
+                <div class="product-logo">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
+                    <path d="M16 12H26C30.4183 12 34 15.5817 34 20C34 24.4183 30.4183 28 26 28H22V36H16V12Z" fill="var(--primary-color)" />
+                  </svg>
+                </div>
+                <h3 class="product-title">PunchStart</h3>
+                <div class="product-category">AI Startup Validation Platform</div>
+                <p class="product-description">
+                  Have a startup idea?<br><br>
+                  PunchStart helps you validate it before spending months building it. Get AI-powered competitor research, market insights, business model evaluation, revenue opportunities, risks, and a practical execution roadmap.
+                </p>
+                <div class="product-features">
+                  <div class="feature-title">Key Features</div>
+                  <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Startup Validation</li>
+                    <li><i class="fas fa-check"></i> Competitor Analysis</li>
+                    <li><i class="fas fa-check"></i> Market Research</li>
+                    <li><i class="fas fa-check"></i> Business Model Evaluation</li>
+                  </ul>
+                </div>
+                <div class="product-actions">
+                  <a href="https://start-punch.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span class="btn-text">Launch Application</span> <i class="fas fa-arrow-right"></i></a>
+                  <a href="https://github.com/shanmukha1013/punchstart-ai" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
+                </div>
+              </div>
+
+              <!-- SideKick -->
+              <div class="product-card">
+                <div class="product-logo">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
+                    <path d="M31.5 16C29.5 14 26.5 13 24 13C19.5 13 16 16.5 16 21C16 25 18 26.5 22.5 27.5C26 28.5 27 29.5 27 32C27 34.5 25 36 22.5 36C19.5 36 17 34.5 15.5 32.5L12 36C14.5 39.5 18.5 41 22.5 41C27.5 41 32 37.5 32 32C32 27.5 30 26 25 24.5C21.5 23.5 21 22.5 21 20.5C21 18.5 22.5 17 24.5 17C27 17 29 18 30.5 19.5L31.5 16Z" fill="var(--primary-color)" />
+                  </svg>
+                </div>
+                <h3 class="product-title">SideKick</h3>
+                <div class="product-category">Part-Time Job Platform</div>
+                <p class="product-description">
+                  Need help getting something done or looking for part-time work?<br><br>
+                  SideKick lets people post part-time jobs, hire nearby workers, or apply for jobs—all from one simple platform.
+                </p>
+                <div class="product-features">
+                  <div class="feature-title">Key Features</div>
+                  <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Post Jobs</li>
+                    <li><i class="fas fa-check"></i> Apply for Jobs</li>
+                    <li><i class="fas fa-check"></i> Manage Applications</li>
+                    <li><i class="fas fa-check"></i> Local Hiring</li>
+                  </ul>
+                </div>
+                <div class="product-actions">
+                  <a href="https://sidekick-sand-eight.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span class="btn-text">Launch Application</span> <i class="fas fa-arrow-right"></i></a>
+                  <a href="https://github.com/shanmukha1013/sidekick" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
+                </div>
+              </div>
+
+              <!-- ForReal -->
+              <div class="product-card">
+                <div class="product-logo">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
+                    <path d="M14 16H34V28H22L16 34V28H14V16Z" stroke="var(--primary-color)" stroke-width="3" stroke-linejoin="round" />
+                    <path d="M19 22H29" stroke="var(--primary-color)" stroke-width="3" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h3 class="product-title">ForReal</h3>
+                <div class="product-category">Community Discussion Platform</div>
+                <p class="product-description">
+                  Create communities, share posts, start discussions, follow people, and build meaningful conversations without the noise of traditional social media.
+                </p>
+                <div class="product-features">
+                  <div class="feature-title">Key Features</div>
+                  <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Communities</li>
+                    <li><i class="fas fa-check"></i> Discussions</li>
+                    <li><i class="fas fa-check"></i> User Profiles</li>
+                    <li><i class="fas fa-check"></i> Follow People</li>
+                  </ul>
+                </div>
+                <div class="product-actions">
+                  <a href="https://for-real-seven.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span class="btn-text">Launch Application</span> <i class="fas fa-arrow-right"></i></a>
+                  <a href="https://github.com/shanmukha1013/ForReal" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
+                </div>
+              </div>
+
+              <!-- Flexy -->
+              <div class="product-card">
+                <div class="product-logo">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
+                    <path d="M16 14H32V19H22V23H30V28H22V36H16V14Z" fill="var(--primary-color)" />
+                    <circle cx="27" cy="31" r="3" fill="var(--primary-color)" />
+                  </svg>
+                </div>
+                <h3 class="product-title">Flexy</h3>
+                <div class="product-category">Marketplace for Collectors</div>
+                <p class="product-description">
+                  Buy, sell, and showcase collectibles while connecting with collectors who share the same passion.
+                </p>
+                <div class="product-features">
+                  <div class="feature-title">Key Features</div>
+                  <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Buy &amp; Sell</li>
+                    <li><i class="fas fa-check"></i> Collections</li>
+                    <li><i class="fas fa-check"></i> Collector Communities</li>
+                    <li><i class="fas fa-check"></i> Discover Rare Items</li>
+                  </ul>
+                </div>
+                <div class="product-actions">
+                  <a href="https://flexy-peach.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span class="btn-text">Launch Application</span> <i class="fas fa-arrow-right"></i></a>
+                  <a href="https://github.com/shanmukha1013/Flexy" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
+                </div>
+              </div>
+
+              <!-- Feature Store Pipeline -->
+              <div class="product-card">
+                <div class="product-logo">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
+                    <rect x="14" y="14" width="8" height="8" rx="2" stroke="var(--primary-color)" stroke-width="2" />
+                    <rect x="26" y="14" width="8" height="8" rx="2" stroke="var(--primary-color)" stroke-width="2" />
+                    <rect x="20" y="26" width="8" height="8" rx="2" stroke="var(--primary-color)" stroke-width="2" />
+                    <path d="M18 22V26H20" stroke="var(--primary-color)" stroke-width="2" />
+                    <path d="M30 22V26H28" stroke="var(--primary-color)" stroke-width="2" />
+                  </svg>
+                </div>
+                <h3 class="product-title">Feature Store Pipeline</h3>
+                <div class="product-category">Production ML Infrastructure</div>
+                <p class="product-description">
+                  A centralized feature store that keeps training and production data consistent so machine learning models receive the same features everywhere.
+                </p>
+                <div class="product-features">
+                  <div class="feature-title">Key Features</div>
+                  <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Online Feature Serving</li>
+                    <li><i class="fas fa-check"></i> Offline Feature Store</li>
+                    <li><i class="fas fa-check"></i> Training Consistency</li>
+                    <li><i class="fas fa-check"></i> Real-time Features</li>
+                  </ul>
+                </div>
+                <div class="product-actions">
+                  <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
+                </div>
+              </div>
+
+              <!-- Model Optimization Pipeline -->
+              <div class="product-card">
+                <div class="product-logo">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
+                    <path d="M24 12L34.3923 18V30L24 36L13.6077 30V18L24 12Z" stroke="var(--primary-color)" stroke-width="2" />
+                    <circle cx="24" cy="24" r="4" fill="var(--primary-color)" />
+                    <path d="M24 12V20" stroke="var(--primary-color)" stroke-width="2" />
+                    <path d="M13.6077 30L19.5 26.5" stroke="var(--primary-color)" stroke-width="2" />
+                    <path d="M34.3923 30L28.5 26.5" stroke="var(--primary-color)" stroke-width="2" />
+                  </svg>
+                </div>
+                <h3 class="product-title">Model Optimization Pipeline</h3>
+                <div class="product-category">ML Optimization Framework</div>
+                <p class="product-description">
+                  Automatically evaluates and optimizes machine learning models to improve inference speed, accuracy, and deployment efficiency.
+                </p>
+                <div class="product-features">
+                  <div class="feature-title">Key Features</div>
+                  <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Hyperparameter Tuning</li>
+                    <li><i class="fas fa-check"></i> Model Benchmarking</li>
+                    <li><i class="fas fa-check"></i> Quantization</li>
+                    <li><i class="fas fa-check"></i> Pruning</li>
+                  </ul>
+                </div>
+                <div class="product-actions">
+                  <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
+                </div>
+              </div>
+
+              <!-- Production RAG Reliability -->
+              <div class="product-card">
+                <div class="product-logo">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="var(--bg-color)" />
+                    <circle cx="18" cy="24" r="4" stroke="var(--primary-color)" stroke-width="2" />
+                    <circle cx="30" cy="18" r="3" stroke="var(--primary-color)" stroke-width="2" />
+                    <circle cx="30" cy="30" r="3" stroke="var(--primary-color)" stroke-width="2" />
+                    <path d="M21.5 22L27 19" stroke="var(--primary-color)" stroke-width="2" />
+                    <path d="M21.5 26L27 29" stroke="var(--primary-color)" stroke-width="2" />
+                  </svg>
+                </div>
+                <h3 class="product-title">Production RAG Reliability</h3>
+                <div class="product-category">Enterprise RAG Platform</div>
+                <p class="product-description">
+                  Improves Retrieval-Augmented Generation systems by evaluating retrieval quality, reducing hallucinations, and monitoring production reliability.
+                </p>
+                <div class="product-features">
+                  <div class="feature-title">Key Features</div>
+                  <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Hallucination Detection</li>
+                    <li><i class="fas fa-check"></i> Retrieval Evaluation</li>
+                    <li><i class="fas fa-check"></i> Latency Monitoring</li>
+                    <li><i class="fas fa-check"></i> Reliability Metrics</li>
+                  </ul>
+                </div>
+                <div class="product-actions">
+                  <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;"><i class="devicon-github-original"></i> <span class="btn-text">GitHub Repository</span></a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- View 5: Journey -->
+      <section id="journey" class="section app-view" data-view="journey" aria-label="Journey" aria-hidden="true">
+        <div class="app-view-scroll">
+          <div class="container view-container-journey">
+            <div class="section-header reveal" style="text-align: left; margin-bottom: 3rem;">
+              <h2 class="section-title" style="margin-bottom: 0.5rem; font-size: 2.5rem;">My <span class="highlight">Journey</span></h2>
+              <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 600px;">Every experience, every challenge, and every project has shaped the engineer I'm becoming.</p>
+            </div>
+
+            <div class="timeline-v2">
+
+              <!-- School -->
+              <div class="timeline-item-v2 reveal">
+                <div class="timeline-icon-v2">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="timeline-content-v2">
+                  <span class="timeline-year-v2">School</span>
+                  <h3 class="timeline-title-v2">Building My Foundation</h3>
+                  <p class="timeline-desc-v2">
+                    My school days taught me discipline, curiosity, and the habit of continuously learning new things. Even though I didn't know exactly what I wanted to become back then, those years helped me build the confidence to keep exploring and improving myself.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Intermediate -->
+              <div class="timeline-item-v2 reveal">
+                <div class="timeline-icon-v2">
+                  <i class="fas fa-book-open"></i>
+                </div>
+                <div class="timeline-content-v2">
+                  <span class="timeline-year-v2">Intermediate</span>
+                  <h3 class="timeline-title-v2">Choosing My Direction</h3>
+                  <p class="timeline-desc-v2">
+                    During intermediate, I started thinking seriously about my future. Technology slowly caught my attention, and I realized I wanted to understand how software works and how ideas could become something people actually use.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 2023 -->
+              <div class="timeline-item-v2 reveal">
+                <div class="timeline-icon-v2">
+                  <i class="fas fa-compass"></i>
+                </div>
+                <div class="timeline-content-v2">
+                  <span class="timeline-year-v2">2023</span>
+                  <h3 class="timeline-title-v2">Exploring the Real World</h3>
+                  <p class="timeline-desc-v2">
+                    My first year of engineering was all about exploring.<br><br>
+                    I participated in IEEE events, NSS activities, technical workshops, and college events whenever I had the opportunity. More importantly, I found a great group of friends and seniors who were always learning something new. Being around them changed the way I looked at learning and encouraged me to explore beyond the classroom.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 2024 -->
+              <div class="timeline-item-v2 reveal">
+                <div class="timeline-icon-v2">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="timeline-content-v2">
+                  <span class="timeline-year-v2">2024</span>
+                  <h3 class="timeline-title-v2">Discovering Innovation</h3>
+                  <p class="timeline-desc-v2">
+                    This year completely changed my perspective.<br><br>
+                    I became part of my college Innovation Hub, where I learned that every successful product begins with a simple idea.<br><br>
+                    I learned a lot from seniors, mentors, and my teammates. We participated in hackathons, experimented with AI tools, built mini projects for college, and constantly shared ideas with each other. This was the year I stopped thinking only about writing code and started thinking about building products.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 2025 -->
+              <div class="timeline-item-v2 reveal">
+                <div class="timeline-icon-v2">
+                  <i class="fas fa-rocket"></i>
+                </div>
+                <div class="timeline-content-v2">
+                  <span class="timeline-year-v2">2025</span>
+                  <h3 class="timeline-title-v2">Turning Ideas into Products</h3>
+                  <p class="timeline-desc-v2">
+                    This was one of the most memorable years of my college life.<br><br>
+                    I became the captain of my college cricket team, which taught me leadership, teamwork, responsibility, and how to stay calm under pressure.<br><br>
+                    At the same time, I finally started working on my own ideas instead of only building college assignments. Everything I had learned from the Innovation Hub, hackathons, and my seniors slowly turned into real products. Around this time, I also developed a strong interest in Machine Learning and started building PunchStart, my first AI-powered product.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 2026 -->
+              <div class="timeline-item-v2 reveal">
+                <div class="timeline-icon-v2">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <div class="timeline-content-v2">
+                  <span class="timeline-year-v2">2026</span>
+                  <h3 class="timeline-title-v2">Building My Future</h3>
+                  <p class="timeline-desc-v2">
+                    I started this year with a much clearer goal than ever before.<br><br>
+                    Instead of simply learning new technologies, I began learning how real AI systems are designed and built.<br><br>
+                    I'm actively preparing for placements, participating in hackathons to learn rather than just compete, exploring Machine Learning, production AI systems, and software architecture, and continuously challenging myself with bigger projects.<br><br>
+                    Every month, I feel like I'm becoming a better engineer than I was before.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Future -->
+              <div class="timeline-item-v2 reveal">
+                <div class="timeline-icon-v2">
+                  <i class="fas fa-flag"></i>
+                </div>
+                <div class="timeline-content-v2">
+                  <span class="timeline-year-v2">The Journey Continues...</span>
+                  <p class="timeline-desc-v2" style="margin-top: 1rem;">
+                    I'm still in my final year, and I know this is only the beginning.<br><br>
+                    My next goal is to work with experienced engineers, build AI products that solve real-world problems, and continue turning ideas into products that people genuinely enjoy using.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="journey-quote reveal">
+              "Still learning. Still building. Still turning ideas into products."
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 6: Contact -->
+      <section id="contact" class="section app-view" data-view="contact" aria-label="Contact" aria-hidden="true">
+        <div class="app-view-scroll">
+          <div class="container view-container-contact">
+            <div class="contact-grid-v4">
+
+              <!-- Left Column -->
+              <div class="contact-left-v4 reveal">
+                <h2 class="contact-heading-v4">Let's Build Something <span class="highlight">Together.</span></h2>
+                <p class="contact-text-v4">
+                  Whether you're looking for an AI Engineer, have an exciting product idea, or simply want to connect, I'd love to hear from you.
+                </p>
+                <p class="contact-text-v4">
+                  I'm always happy to discuss Artificial Intelligence, Machine Learning, Software Engineering, startups, hackathons, internships, or exciting opportunities.
+                </p>
+                <div class="contact-brand-v4">
+                  Where Ideas Become Products.
+                </div>
+              </div>
+
+              <!-- Right Column (Form Container) -->
+              <div class="contact-right-v4 reveal" id="contact-form-container">
+                <form class="contact-form-v3" id="contact-form" action="#" method="POST">
+                  <div class="form-row-v3">
+                    <div class="form-group-v3">
+                      <input type="text" id="name" class="form-input-v3" required placeholder=" ">
+                      <label for="name" class="form-label-v3">Name</label>
+                    </div>
+                    <div class="form-group-v3">
+                      <input type="email" id="email" class="form-input-v3" required placeholder=" ">
+                      <label for="email" class="form-label-v3">Email</label>
+                    </div>
+                  </div>
+                  <div class="form-group-v3">
+                    <input type="text" id="subject" class="form-input-v3" required placeholder=" ">
+                    <label for="subject" class="form-label-v3">Subject</label>
+                  </div>
+                  <div class="form-group-v3">
+                    <textarea id="message" class="form-input-v3 form-textarea-v3" rows="5" required placeholder=" "></textarea>
+                    <label for="message" class="form-label-v3">Message</label>
+                  </div>
+
+                  <button type="submit" class="form-submit-v3" id="submit-btn">
+                    <span class="btn-text">Send Message</span>
+                    <i class="fas fa-paper-plane btn-icon"></i>
+                  </button>
+                  <div class="form-message" id="form-message" style="margin-top: 1rem; text-align: center; font-size: 0.95rem; font-weight: 500;"></div>
+                </form>
+
+                <!-- Success Card (Hidden by default) -->
+                <div class="success-card-v4" id="success-card" style="display: none; opacity: 0; transition: opacity 0.5s ease;">
+                  <div class="success-icon-v4"><i class="fas fa-check"></i></div>
+                  <h3 class="success-title-v4">Message Sent!</h3>
+                  <p class="success-text-v4">
+                    Thanks for reaching out.<br><br>
+                    I've received your message and I'll get back to you as soon as possible.<br><br>
+                    Have a great day!
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Minimal Footer -->
+            <footer class="footer-v4">
+              <div class="container text-center">
+                <p class="footer-copy-v4">&copy; 2026 Marella Shanmukha Reddy</p>
+                <div class="footer-links-v4">
+                  <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="footer-dot-v4">&bull;</span>
+                  <a href="https://linkedin.com/in/shanmukha-reddy-marella" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
+                <p class="footer-credit-v4">Built with React &bull; Designed &amp; Developed by MSR</p>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Floating iOS Tab Bar / Dock -->
+    <nav class="mobile-dock" id="mobile-dock" aria-label="Mobile application navigation">
+      <div class="mobile-dock-indicator" id="mobile-dock-indicator" aria-hidden="true"></div>
+      <a href="#hero" class="mobile-dock-item is-active" data-view="hero" aria-current="page">
+        <i class="fas fa-house" aria-hidden="true"></i>
+        <span>Home</span>
+      </a>
+      <a href="#about" class="mobile-dock-item" data-view="about">
+        <i class="fas fa-user" aria-hidden="true"></i>
+        <span>About</span>
+      </a>
+      <a href="#skills" class="mobile-dock-item" data-view="skills">
+        <i class="fas fa-layer-group" aria-hidden="true"></i>
+        <span>Skills</span>
+      </a>
+      <a href="#projects" class="mobile-dock-item" data-view="projects">
+        <i class="fas fa-cubes" aria-hidden="true"></i>
+        <span>Projects</span>
+      </a>
+      <a href="#journey" class="mobile-dock-item" data-view="journey">
+        <i class="fas fa-compass" aria-hidden="true"></i>
+        <span>Journey</span>
+      </a>
+      <a href="#contact" class="mobile-dock-item" data-view="contact">
+        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+        <span>Contact</span>
+      </a>
+    </nav>
+
+  </div>
 
   <!-- EmailJS (for contact form) -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
   <!-- Scripts -->
   <script src="js/main.js"></script>
-
-
-  <!-- Typing Animation -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      const phrases = [
-        "Building Production AI Systems",
-        "Designing ML Infrastructure",
-        "Engineering Intelligent Products",
-        "Creating AI-Powered Applications",
-        "Building Software That Scales"
-      ];
-      
-      const typingTextElement = document.getElementById("typing-text");
-      const cursorElement = document.querySelector(".typing-cursor");
-      
-      let currentPhraseIndex = 0;
-      let currentCharIndex = 0;
-      let isDeleting = false;
-      let isTypingStarted = false;
-      
-      // Wait for intro animation to finish before starting typing
-      setTimeout(() => {
-        isTypingStarted = true;
-        type();
-      }, 1500);
-
-      function type() {
-        if (!isTypingStarted || !typingTextElement) return;
-
-        const currentPhrase = phrases[currentPhraseIndex];
-        
-        if (isDeleting) {
-          currentCharIndex--;
-        } else {
-          currentCharIndex++;
-        }
-        
-        typingTextElement.textContent = currentPhrase.substring(0, currentCharIndex);
-        
-        let typeSpeed = isDeleting ? 30 : 60; // Erase faster, type premium speed
-        
-        if (!isDeleting && currentCharIndex === currentPhrase.length) {
-          // Pause at end of phrase
-          typeSpeed = 2000;
-          isDeleting = true;
-        } else if (isDeleting && currentCharIndex === 0) {
-          isDeleting = false;
-          currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
-          typeSpeed = 500; // Pause before typing new phrase
-        }
-        
-        setTimeout(type, typeSpeed);
-      }
-    });
-  </script>
 </body>
 </html>
