@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/liquid.css">
 
   <script type="application/ld+json">
   {
@@ -49,7 +49,20 @@
 }
   </script>
 </head>
-<body style="background: var(--bg-color); color: var(--text-primary); font-family: var(--font-primary);">
+<body class="subpage" style="background: var(--bg-color); color: var(--text-primary); font-family: var(--font-primary);">
+  <div class="liquid-ambient" aria-hidden="true">
+    <div class="ambient-field">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+      <div class="ambient-orb orb-4"></div>
+      <div class="ambient-orb orb-5"></div>
+      <div class="ambient-orb orb-6"></div>
+    </div>
+    <div class="ambient-caustics"></div>
+    <div class="ambient-light"></div>
+    <div class="ambient-grain"></div>
+  </div>
 
   <header class="app-topbar" style="position: sticky; top: 0;">
     <div class="nav-container">
@@ -140,5 +153,6 @@
       </div>
     </div>
   </footer>
+  <script src="js/main.js"></script>
 </body>
 </html>

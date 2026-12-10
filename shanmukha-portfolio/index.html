@@ -125,15 +125,23 @@
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/liquid.css">
 </head>
-<body class="app-mode">
+<body class="app-mode is-launching">
 
-  <!-- Ambient Liquid Refraction Backdrop -->
+  <!-- Ambient Liquid Water Backdrop: drifting light pools, caustics, pointer light & grain -->
   <div class="liquid-ambient" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-field">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+      <div class="ambient-orb orb-4"></div>
+      <div class="ambient-orb orb-5"></div>
+      <div class="ambient-orb orb-6"></div>
+    </div>
+    <div class="ambient-caustics"></div>
+    <div class="ambient-light"></div>
+    <div class="ambient-grain"></div>
   </div>
 
   <!-- Loader -->
@@ -247,6 +255,7 @@
             <div class="hero-visual-column animate-6">
               <div class="hero-photo-frame liquid-glass">
                 <div class="photo-inner-mat">
+                  <span class="photo-island" aria-hidden="true"><i></i></span>
                   <img src="images/mesangi.jpg" alt="Marella Shanmukha Reddy — Full-Stack Developer and Applied AI portrait" class="profile-img-uncropped" loading="eager" fetchpriority="high">
                 </div>
               </div>

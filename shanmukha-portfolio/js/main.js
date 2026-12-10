@@ -1,7 +1,7 @@
 /**
  * MSR Portfolio — Liquid Glass Application Controller
- * View routing, sliding pill indicators, About sub-navigation,
- * 8-project gallery filters & detail modal, Resume viewer modal, and EmailJS.
+ * Spring view routing, liquid segmented indicators, FLIP filters,
+ * iOS sheet modals, pointer-driven glass physics, ambient water, and EmailJS.
  */
 document.addEventListener('DOMContentLoaded', () => {
   const VIEW_ORDER = ['hero', 'about', 'skills', 'projects', 'journey', 'contact'];
@@ -195,25 +195,248 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  initLoader();
-  initTypingHeadline();
-  const routerApi = initAppRouter();
-  initAboutSubnav(routerApi);
-  initSkillsFilter();
-  initProjectFilters();
-  initProjectModal();
-  initResumeModal();
-  initCopyEmail();
-  initContactForm();
+  /* ======================================================================
+     MOTION ENGINE — shared helpers
+     ====================================================================== */
+  const reduceMotion = () => prefersReducedMotion.matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const SUPPORTS_LINEAR = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)');
+  const SPRING_EASE = SUPPORTS_LINEAR
+    ? 'linear(0.0002, 0.0162, 0.053, 0.1, 0.1604, 0.2268, 0.296, 0.3602, 0.4284, 0.4938, 0.5556, 0.6087, 0.6619, 0.7101, 0.7536, 0.7923, 0.8241, 0.8544, 0.8808, 0.9035, 0.9216, 0.9383, 0.9524, 0.9642, 0.9739, 0.9812, 0.9877, 0.9929, 0.9969, 0.9999, 1.0022, 1.004, 1.0052, 1.0059, 1.0063, 1.0065, 1.0065, 1.0063, 1.006, 1.0056, 1.0052, 1.0048, 1.0044, 1.0039, 1.0035, 1.0031, 1.0027, 1.0023, 1)'
+    : 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const BOUNCY_EASE = SUPPORTS_LINEAR
+    ? 'linear(0.0002, 0.0308, 0.1082, 0.2098, 0.3353, 0.46, 0.5907, 0.7061, 0.8158, 0.9045, 0.9818, 1.0386, 1.0827, 1.1102, 1.1261, 1.1321, 1.1297, 1.1207, 1.108, 1.0918, 1.0754, 1.058, 1.0425, 1.0275, 1.0153, 1.0051, 0.9966, 0.9905, 0.9862, 0.9837, 0.9826, 0.9827, 0.9837, 0.9853, 0.9873, 0.9895, 0.9918, 0.9939, 0.9958, 0.9976, 0.999, 1.0002, 1.0011, 1.0017, 1.0021, 1.0023, 1.0023, 1.0022, 1)'
+    : 'cubic-bezier(0.34, 1.56, 0.64, 1)';
 
-  function initLoader() {
+  /**
+   * Liquid droplet indicator: stretches to cover both the old and the new
+   * segment, then springs into place — like the iOS 26 tab bar.
+   */
+  function liquidMove(indicator, left, width, instant) {
+    if (!indicator || !(width > 0)) return;
+    const prevLeft = parseFloat(indicator.dataset.left);
+    const prevWidth = parseFloat(indicator.dataset.width);
+    indicator.dataset.left = String(left);
+    indicator.dataset.width = String(width);
+    window.clearTimeout(indicator._stretchTimer);
+
+    const apply = (l, w) => {
+      indicator.style.width = `${w}px`;
+      indicator.style.transform = `translate3d(${l}px, 0, 0)`;
+    };
+
+    if (instant || reduceMotion() || !indicator.classList.contains('is-ready') || Number.isNaN(prevLeft)) {
+      indicator.classList.remove('is-stretching');
+      indicator.style.transition = 'none';
+      apply(left, width);
+      void indicator.offsetWidth;
+      indicator.style.transition = '';
+      indicator.classList.add('is-ready');
+      return;
+    }
+
+    if (Math.abs(prevLeft - left) < 1 && Math.abs(prevWidth - width) < 1) {
+      apply(left, width);
+      return;
+    }
+
+    const unionLeft = Math.min(prevLeft, left);
+    const unionRight = Math.max(prevLeft + prevWidth, left + width);
+    indicator.classList.add('is-stretching');
+    apply(unionLeft, unionRight - unionLeft);
+    indicator._stretchTimer = window.setTimeout(() => {
+      indicator.classList.remove('is-stretching');
+      apply(left, width);
+    }, 150);
+  }
+
+  function placeIndicator(root, indicator, activeSelector, instant) {
+    if (!root || !indicator) return;
+    if (root.getClientRects().length === 0) return;
+    const active = root.querySelector(activeSelector);
+    if (!active || active.offsetWidth <= 0) return;
+    liquidMove(indicator, active.offsetLeft, active.offsetWidth, instant);
+  }
+
+  /** FLIP-animated filtering for grids. */
+  function flipFilter(items, shouldShow, hiddenClass, state) {
+    const list = Array.from(items);
+    if (state.pending) {
+      window.clearTimeout(state.pending.timer);
+      state.pending.finish();
+      state.pending = null;
+    }
+    list.forEach((el) => el.getAnimations().forEach((a) => { if (a.id === 'flip') a.cancel(); }));
+
+    const applyFinal = () => list.forEach((el) => el.classList.toggle(hiddenClass, !shouldShow(el)));
+
+    if (reduceMotion() || typeof list[0]?.animate !== 'function') {
+      applyFinal();
+      return;
+    }
+
+    const leaving = list.filter((el) => !el.classList.contains(hiddenClass) && !shouldShow(el));
+
+    const phaseTwo = () => {
+      const first = new Map();
+      list.forEach((el) => {
+        if (!el.classList.contains(hiddenClass) && shouldShow(el)) first.set(el, el.getBoundingClientRect());
+      });
+      const entering = list.filter((el) => el.classList.contains(hiddenClass) && shouldShow(el));
+      applyFinal();
+
+      first.forEach((rect, el) => {
+        const last = el.getBoundingClientRect();
+        const dx = rect.left - last.left;
+        const dy = rect.top - last.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        const a = el.animate(
+          [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
+          { duration: 700, easing: SPRING_EASE }
+        );
+        a.id = 'flip';
+      });
+
+      entering.forEach((el, i) => {
+        el.classList.add('in');
+        const a = el.animate(
+          [
+            { opacity: 0, transform: 'translateY(18px) scale(0.94)' },
+            { opacity: 1, transform: 'none' }
+          ],
+          { duration: 750, delay: 60 + i * 55, easing: SPRING_EASE, fill: 'backwards' }
+        );
+        a.id = 'flip';
+      });
+    };
+
+    if (!leaving.length) {
+      phaseTwo();
+      return;
+    }
+
+    leaving.forEach((el) => {
+      const a = el.animate(
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.92)' }],
+        { duration: 180, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+      );
+      a.id = 'flip';
+    });
+
+    const finish = () => {
+      leaving.forEach((el) => el.getAnimations().forEach((a) => { if (a.id === 'flip') a.cancel(); }));
+      phaseTwo();
+    };
+    state.pending = { finish, timer: window.setTimeout(() => { state.pending = null; finish(); }, 170) };
+  }
+
+  /** Converts a filter bar into an iOS segmented control with a liquid indicator. */
+  function makeSegmented(bar, buttonSelector) {
+    if (!bar) return null;
+    const indicator = document.createElement('span');
+    indicator.className = 'seg-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    bar.insertBefore(indicator, bar.firstChild);
+    const sync = (instant) => placeIndicator(bar, indicator, `${buttonSelector}.is-active`, instant);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => sync(true)).observe(bar);
+    window.addEventListener('resize', () => sync(true), { passive: true });
+    return sync;
+  }
+
+  /* ======================================================================
+     REVEAL CHOREOGRAPHY
+     ====================================================================== */
+  const REVEAL_MAP = {
+    hero: ['.hero-intro-row', '.hero-title', '.hero-typing-container', '.hero-bio-card', '.hero-cta', '.hero-visual-column'],
+    about: ['.view-header', '.about-subnav', '.about-stage'],
+    skills: ['.view-header', '.skills-filter-bar', '.skill-glass-panel'],
+    projects: ['.view-header', '.projects-filter-bar', '.project-gallery-card'],
+    journey: ['.view-header', '.journey-track-heading', '.journey-experience-card', '.glass-timeline-item'],
+    contact: ['.view-header', '.contact-glass-row', '.contact-form-column', '.footer-v4']
+  };
+
+  const revealObserver = typeof IntersectionObserver !== 'undefined'
+    ? new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .map((e) => e.target)
+          .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+        visible.forEach((el, i) => {
+          el.style.setProperty('--rv-delay', `${Math.min(i, 9) * 65}ms`);
+          el.classList.add('in');
+          revealObserver.unobserve(el);
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -3% 0px' })
+    : null;
+
+  function prepareReveal() {
+    Object.entries(REVEAL_MAP).forEach(([id, selectors]) => {
+      const view = document.querySelector(`.app-view[data-view="${id}"]`);
+      if (!view) return;
+      const items = Array.from(view.querySelectorAll(selectors.join(',')));
+      items.forEach((el) => el.classList.add('rv'));
+      view._rvItems = items;
+    });
+
+    document.querySelectorAll('.hero-typing-container').forEach((el) => el.classList.add('rv-fade'));
+
+    document.querySelectorAll('.skill-glass-panel').forEach((panel) => {
+      panel.querySelectorAll('.skill-chip').forEach((chip, i) => chip.style.setProperty('--ci', i));
+    });
+  }
+
+  function revealView(view) {
+    if (!view || !view._rvItems) return;
+    if (!revealObserver || reduceMotion()) {
+      view._rvItems.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    view._rvItems.forEach((el) => {
+      el.classList.remove('in');
+      revealObserver.unobserve(el);
+      revealObserver.observe(el);
+    });
+  }
+
+  function animateIndicatorsInstant() {
+    document.querySelectorAll('.nav-pill-indicator, .mobile-dock-indicator, .about-pill-indicator, .seg-indicator')
+      .forEach((ind) => ind.classList.remove('is-stretching'));
+  }
+
+  /* ======================================================================
+     LOADER — app launch
+     ====================================================================== */
+  function initLoader(onDone) {
     const loader = document.getElementById('loader');
-    if (!loader) return;
+    const body = document.body;
+    const started = performance.now();
 
-    const delay = prefersReducedMotion.matches ? 80 : 460;
-    window.setTimeout(() => {
-      loader.classList.add('hidden');
-    }, delay);
+    const finish = () => {
+      if (loader) loader.classList.add('hidden');
+      if (body.classList.contains('is-launching')) {
+        body.classList.remove('is-launching');
+        body.classList.add('is-launched');
+      }
+      onDone();
+      window.setTimeout(() => {
+        const island = document.querySelector('.photo-island');
+        if (!island || reduceMotion()) return;
+        island.classList.add('is-live');
+        window.setTimeout(() => island.classList.remove('is-live'), 2400);
+      }, 900);
+      if (loader) window.setTimeout(() => loader.remove(), 1000);
+    };
+
+    if (!loader) {
+      finish();
+      return;
+    }
+
+    const minDuration = reduceMotion() ? 60 : 1150;
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.race([fontsReady, new Promise((r) => window.setTimeout(r, 1600))]).then(() => {
+      window.setTimeout(finish, Math.max(0, minDuration - (performance.now() - started)));
+    });
   }
 
   function initTypingHeadline() {
@@ -241,7 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
       charIndex += isDeleting ? -1 : 1;
       typingEl.textContent = currentPhrase.substring(0, charIndex);
 
-      let nextDelay = isDeleting ? 28 : 56;
+      let nextDelay = isDeleting ? 28 : 46 + Math.random() * 38;
 
       if (!isDeleting && charIndex === currentPhrase.length) {
         nextDelay = 2100;
@@ -255,12 +478,16 @@ document.addEventListener('DOMContentLoaded', () => {
       window.setTimeout(tick, nextDelay);
     };
 
-    window.setTimeout(tick, 600);
+    window.setTimeout(tick, 1500);
   }
 
+  /* ======================================================================
+     APP ROUTER — spring view transitions
+     ====================================================================== */
   function initAppRouter() {
     const viewport = document.getElementById('app-viewport');
-    if (!viewport) return { onViewChange: () => {} };
+    const noop = { onViewChange: () => {}, current: () => null, revealCurrent: () => {} };
+    if (!viewport) return noop;
 
     const viewElements = new Map();
     VIEW_ORDER.forEach((id) => {
@@ -276,14 +503,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentView = normalizeViewId(window.location.hash.replace('#', '')) || 'hero';
     let transitionTimers = [];
+    let launched = false;
 
     const clearTransitionClasses = (el) => {
-      el.classList.remove(
-        'is-entering-next',
-        'is-entering-prev',
-        'is-leaving-next',
-        'is-leaving-prev'
-      );
+      el.classList.remove('is-entering-next', 'is-entering-prev', 'is-leaving-next', 'is-leaving-prev');
     };
 
     const clearPendingTimers = () => {
@@ -291,25 +514,12 @@ document.addEventListener('DOMContentLoaded', () => {
       transitionTimers = [];
     };
 
-    const positionIndicator = (navRoot, indicatorEl, activeSelector) => {
-      if (!navRoot || !indicatorEl) return;
-      if (navRoot.getClientRects().length === 0 || window.getComputedStyle(navRoot).display === 'none') {
-        return;
-      }
-
-      const activeItem = navRoot.querySelector(activeSelector);
-      if (!activeItem) return;
-
-      const left = activeItem.offsetLeft;
-      const width = activeItem.offsetWidth;
-      if (width <= 0) return;
-
-      indicatorEl.style.width = `${width}px`;
-      indicatorEl.style.transform = `translate3d(${left}px, 0, 0)`;
-      indicatorEl.classList.add('is-ready');
+    const syncIndicators = (instant) => {
+      placeIndicator(desktopNav, desktopIndicator, '.app-nav-item.is-active', instant);
+      placeIndicator(mobileDock, mobileIndicator, '.mobile-dock-item.is-active', instant);
     };
 
-    const syncNavigationUI = (viewId) => {
+    const syncNavigationUI = (viewId, instant) => {
       const updateGroup = (root, itemSelector) => {
         if (!root) return;
         root.querySelectorAll(itemSelector).forEach((item) => {
@@ -325,11 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       updateGroup(desktopNav, '.app-nav-item');
       updateGroup(mobileDock, '.mobile-dock-item');
-
-      window.requestAnimationFrame(() => {
-        positionIndicator(desktopNav, desktopIndicator, '.app-nav-item.is-active');
-        positionIndicator(mobileDock, mobileIndicator, '.mobile-dock-item.is-active');
-      });
+      window.requestAnimationFrame(() => syncIndicators(instant));
     };
 
     const switchView = (rawTarget, { updateHash = true, animate = true } = {}) => {
@@ -341,28 +547,24 @@ document.addEventListener('DOMContentLoaded', () => {
       if (targetId === currentView && animate) {
         const scrollArea = nextEl.querySelector('.app-view-scroll');
         if (scrollArea && scrollArea.scrollTop > 0) {
-          scrollArea.scrollTo({
-            top: 0,
-            behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
-          });
+          scrollArea.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
         }
         return;
       }
 
       const prevId = currentView;
       const prevEl = viewElements.get(prevId);
-      const prevIndex = VIEW_ORDER.indexOf(prevId);
-      const nextIndex = VIEW_ORDER.indexOf(targetId);
-      const direction = nextIndex >= prevIndex ? 'next' : 'prev';
+      const direction = VIEW_ORDER.indexOf(targetId) >= VIEW_ORDER.indexOf(prevId) ? 'next' : 'prev';
 
       clearPendingTimers();
       viewElements.forEach((el) => clearTransitionClasses(el));
 
       const nextScroll = nextEl.querySelector('.app-view-scroll');
       if (nextScroll) nextScroll.scrollTop = 0;
+      document.body.classList.remove('is-scrolling-down', 'is-scrolled');
 
       currentView = targetId;
-      syncNavigationUI(targetId);
+      syncNavigationUI(targetId, !animate);
 
       if (updateHash) {
         const nextHash = `#${targetId}`;
@@ -371,11 +573,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      const notify = () => {
-        viewChangeListeners.forEach((cb) => cb(targetId));
-      };
+      if (launched) revealView(nextEl);
 
-      if (!animate || prefersReducedMotion.matches || !prevEl || prevEl === nextEl) {
+      const notify = () => viewChangeListeners.forEach((cb) => cb(targetId));
+
+      if (!animate || reduceMotion() || !prevEl || prevEl === nextEl) {
         viewElements.forEach((el, id) => {
           const active = id === targetId;
           el.classList.toggle('is-active', active);
@@ -401,12 +603,8 @@ document.addEventListener('DOMContentLoaded', () => {
       notify();
 
       transitionTimers.push(
-        window.setTimeout(() => {
-          prevEl.classList.remove(`is-leaving-${direction}`);
-        }, 280),
-        window.setTimeout(() => {
-          nextEl.classList.remove(`is-entering-${direction}`);
-        }, 440)
+        window.setTimeout(() => prevEl.classList.remove(`is-leaving-${direction}`), 340),
+        window.setTimeout(() => nextEl.classList.remove(`is-entering-${direction}`), 720)
       );
     };
 
@@ -414,7 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('click', (event) => {
       const trigger = event.target.closest('[data-view], [data-view-target]');
-      if (!trigger) return;
+      if (!trigger || trigger.classList.contains('app-view')) return;
 
       const target = trigger.dataset.view || trigger.dataset.viewTarget;
       if (!target) return;
@@ -451,19 +649,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    const resyncIndicators = () => {
-      positionIndicator(desktopNav, desktopIndicator, '.app-nav-item.is-active');
-      positionIndicator(mobileDock, mobileIndicator, '.mobile-dock-item.is-active');
-    };
-
-    window.addEventListener('resize', resyncIndicators, { passive: true });
+    const resync = () => syncIndicators(true);
+    window.addEventListener('resize', resync, { passive: true });
     if (typeof ResizeObserver !== 'undefined') {
-      const navObserver = new ResizeObserver(resyncIndicators);
+      const navObserver = new ResizeObserver(resync);
       if (desktopNav) navObserver.observe(desktopNav);
       if (mobileDock) navObserver.observe(mobileDock);
     }
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(resyncIndicators);
+      document.fonts.ready.then(resync);
     }
 
     function normalizeViewId(raw) {
@@ -474,7 +668,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     return {
-      onViewChange: (cb) => viewChangeListeners.push(cb)
+      onViewChange: (cb) => viewChangeListeners.push(cb),
+      current: () => viewElements.get(currentView),
+      revealCurrent: () => {
+        launched = true;
+        revealView(viewElements.get(currentView));
+      }
     };
   }
 
@@ -485,14 +684,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const panels = document.querySelectorAll('[data-about-panel]');
     if (!subnav || !tabs.length || !panels.length) return;
 
-    const positionSubIndicator = () => {
-      if (subnav.getClientRects().length === 0) return;
-      const activeTab = subnav.querySelector('.about-subnav-item.is-active');
-      if (!activeTab || activeTab.offsetWidth <= 0) return;
-      indicator.style.width = `${activeTab.offsetWidth}px`;
-      indicator.style.transform = `translate3d(${activeTab.offsetLeft}px, 0, 0)`;
-      indicator.classList.add('is-ready');
-    };
+    const positionSubIndicator = (instant) => placeIndicator(subnav, indicator, '.about-subnav-item.is-active', instant);
 
     const activateTab = (tabName) => {
       tabs.forEach((t) => {
@@ -505,6 +697,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const match = p.dataset.aboutPanel === tabName;
         if (match) {
           p.removeAttribute('hidden');
+          p.classList.remove('is-active');
           window.requestAnimationFrame(() => p.classList.add('is-active'));
         } else {
           p.classList.remove('is-active');
@@ -512,7 +705,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      window.requestAnimationFrame(positionSubIndicator);
+      window.requestAnimationFrame(() => positionSubIndicator(false));
     };
 
     tabs.forEach((tab) => {
@@ -520,22 +713,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     routerApi.onViewChange((viewId) => {
-      if (viewId === 'about') {
-        window.requestAnimationFrame(positionSubIndicator);
-      }
+      if (viewId === 'about') window.requestAnimationFrame(() => positionSubIndicator(true));
     });
 
-    window.addEventListener('resize', positionSubIndicator, { passive: true });
+    window.addEventListener('resize', () => positionSubIndicator(true), { passive: true });
     if (typeof ResizeObserver !== 'undefined') {
-      new ResizeObserver(positionSubIndicator).observe(subnav);
+      new ResizeObserver(() => positionSubIndicator(true)).observe(subnav);
     }
-    window.requestAnimationFrame(positionSubIndicator);
+    window.requestAnimationFrame(() => positionSubIndicator(true));
   }
 
   function initSkillsFilter() {
     const filterButtons = document.querySelectorAll('[data-skill-filter]');
     const panels = document.querySelectorAll('.skill-glass-panel[data-skill-cat]');
     if (!filterButtons.length || !panels.length) return;
+
+    const sync = makeSegmented(document.querySelector('.skills-filter-bar'), '.skill-filter-btn');
+    const state = {};
+    if (sync) window.requestAnimationFrame(() => sync(true));
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -546,11 +741,14 @@ document.addEventListener('DOMContentLoaded', () => {
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+        if (sync) sync(false);
 
-        panels.forEach((panel) => {
-          const match = category === 'all' || panel.dataset.skillCat === category;
-          panel.classList.toggle('is-hidden-cat', !match);
-        });
+        flipFilter(
+          panels,
+          (panel) => category === 'all' || panel.dataset.skillCat === category,
+          'is-hidden-cat',
+          state
+        );
       });
     });
   }
@@ -559,6 +757,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterButtons = document.querySelectorAll('[data-project-filter]');
     const cards = document.querySelectorAll('.project-gallery-card[data-project-cats]');
     if (!filterButtons.length || !cards.length) return;
+
+    const sync = makeSegmented(document.getElementById('projects-filter-bar'), '.project-filter-btn');
+    const state = {};
+    if (sync) window.requestAnimationFrame(() => sync(true));
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -569,20 +771,113 @@ document.addEventListener('DOMContentLoaded', () => {
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+        if (sync) sync(false);
 
-        cards.forEach((card) => {
-          const cats = (card.dataset.projectCats || '').split(/\s+/);
-          const match = filter === 'all' || cats.includes(filter);
-          card.classList.toggle('is-filtered-out', !match);
-        });
+        flipFilter(
+          cards,
+          (card) => {
+            const cats = (card.dataset.projectCats || '').split(/\s+/);
+            return filter === 'all' || cats.includes(filter);
+          },
+          'is-filtered-out',
+          state
+        );
       });
     });
+  }
+
+  /* ======================================================================
+     SHEETS — open from the tapped element, push the app back (iOS)
+     ====================================================================== */
+  const sheetStack = [];
+
+  function presentSheet(backdrop, sheet, trigger) {
+    const isBottomSheet = window.matchMedia('(max-width: 960px)').matches;
+    if (!isBottomSheet && trigger && trigger.getBoundingClientRect) {
+      const r = trigger.getBoundingClientRect();
+      const ox = r.left + r.width / 2 - sheet.offsetLeft;
+      const oy = r.top + r.height / 2 - sheet.offsetTop;
+      sheet.style.setProperty('--ox', `${Math.round(ox)}px`);
+      sheet.style.setProperty('--oy', `${Math.round(oy)}px`);
+    } else {
+      sheet.style.removeProperty('--ox');
+      sheet.style.removeProperty('--oy');
+    }
+    sheet.style.setProperty('--drag-y', '0px');
+    sheet.scrollTop = 0;
+    backdrop._returnFocus = trigger || document.activeElement;
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-open');
+    if (!sheetStack.includes(backdrop)) sheetStack.push(backdrop);
+  }
+
+  function dismissSheet(backdrop) {
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    const idx = sheetStack.indexOf(backdrop);
+    if (idx > -1) sheetStack.splice(idx, 1);
+    if (!sheetStack.length) document.body.classList.remove('sheet-open');
+    const back = backdrop._returnFocus;
+    if (back && typeof back.focus === 'function' && document.contains(back)) {
+      back.focus({ preventScroll: true });
+    }
+  }
+
+  function enableSheetDrag(sheet, close) {
+    if (!sheet || sheet.querySelector('.sheet-grabber')) return;
+    const grabber = document.createElement('div');
+    grabber.className = 'sheet-grabber';
+    grabber.setAttribute('aria-hidden', 'true');
+    sheet.insertBefore(grabber, sheet.firstChild);
+
+    let startY = 0;
+    let dy = 0;
+    let lastY = 0;
+    let lastT = 0;
+    let velocity = 0;
+    let dragging = false;
+
+    grabber.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startY = e.clientY;
+      lastY = e.clientY;
+      lastT = performance.now();
+      dy = 0;
+      velocity = 0;
+      sheet.classList.add('is-dragging');
+      grabber.setPointerCapture(e.pointerId);
+    });
+
+    grabber.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const raw = e.clientY - startY;
+      dy = raw > 0 ? raw : raw / 4;
+      const now = performance.now();
+      velocity = (e.clientY - lastY) / Math.max(1, now - lastT);
+      lastY = e.clientY;
+      lastT = now;
+      sheet.style.setProperty('--drag-y', `${dy}px`);
+    });
+
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      sheet.classList.remove('is-dragging');
+      const shouldClose = dy > 110 || velocity > 0.55;
+      sheet.style.setProperty('--drag-y', '0px');
+      if (shouldClose) close();
+    };
+
+    grabber.addEventListener('pointerup', end);
+    grabber.addEventListener('pointercancel', end);
   }
 
   function initProjectModal() {
     const modal = document.getElementById('project-modal');
     const closeBtn = document.getElementById('project-modal-close');
     if (!modal || !closeBtn) return;
+    const sheet = modal.querySelector('.project-modal-sheet');
 
     const catEl = document.getElementById('modal-project-category');
     const tagEl = document.getElementById('modal-project-tagline-badge');
@@ -596,7 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const techEl = document.getElementById('modal-project-tech');
     const actionsEl = document.getElementById('modal-project-actions');
 
-    const openModal = (projectId) => {
+    const openModal = (projectId, trigger) => {
       const data = PROJECT_DETAILS[projectId];
       if (!data) return;
 
@@ -639,21 +934,18 @@ document.addEventListener('DOMContentLoaded', () => {
         </a>
       `;
 
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      closeBtn.focus();
+      const origin = trigger ? (trigger.closest('.project-gallery-card') || trigger) : null;
+      presentSheet(modal, sheet, origin);
+      closeBtn.focus({ preventScroll: true });
     };
 
-    const closeModal = () => {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-    };
+    const closeModal = () => dismissSheet(modal);
 
     document.addEventListener('click', (event) => {
       const openTrigger = event.target.closest('[data-open-project]');
       if (openTrigger) {
         event.preventDefault();
-        openModal(openTrigger.dataset.openProject);
+        openModal(openTrigger.dataset.openProject, openTrigger);
       }
     });
 
@@ -667,6 +959,8 @@ document.addEventListener('DOMContentLoaded', () => {
         closeModal();
       }
     });
+
+    enableSheetDrag(sheet, closeModal);
   }
 
   function initResumeModal() {
@@ -674,26 +968,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = document.getElementById('resume-modal-close');
     const frame = document.getElementById('resume-pdf-frame');
     if (!modal || !closeBtn) return;
+    const sheet = modal.querySelector('.resume-modal-sheet');
 
-    const openResume = () => {
+    const openResume = (trigger) => {
       if (frame && frame.getAttribute('src') === 'about:blank' && frame.dataset.src) {
         frame.setAttribute('src', frame.dataset.src);
       }
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      closeBtn.focus();
+      presentSheet(modal, sheet, trigger);
+      closeBtn.focus({ preventScroll: true });
     };
 
-    const closeResume = () => {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-    };
+    const closeResume = () => dismissSheet(modal);
 
     document.addEventListener('click', (event) => {
       const trigger = event.target.closest('[data-open-resume]');
       if (!trigger) return;
       event.preventDefault();
-      openResume();
+      openResume(trigger);
     });
 
     closeBtn.addEventListener('click', closeResume);
@@ -706,6 +997,175 @@ document.addEventListener('DOMContentLoaded', () => {
         closeResume();
       }
     });
+
+    enableSheetDrag(sheet, closeResume);
+  }
+
+  /* ======================================================================
+     POINTER PHYSICS — specular light, tilt, magnetism, ripples
+     ====================================================================== */
+  function initPointerFX() {
+    const GLOW_SELECTOR = '.liquid-glass, .btn-glass, .logo, .app-nav-pill, .mobile-dock';
+    let pending = null;
+    let frame = 0;
+
+    const process = () => {
+      frame = 0;
+      const e = pending;
+      if (!e) return;
+      let el = e.target instanceof Element ? e.target : null;
+      while (el && el !== document.body) {
+        if (el.matches(GLOW_SELECTOR)) {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+          el.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+        }
+        el = el.parentElement;
+      }
+    };
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      pending = e;
+      if (!frame) frame = window.requestAnimationFrame(process);
+    }, { passive: true });
+
+    if (!finePointer.matches || reduceMotion()) return;
+
+    // 3D tilt
+    const bindTilt = (el) => {
+      let raf = 0;
+      el.addEventListener('pointerenter', () => el.classList.add('is-tilting'));
+      el.addEventListener('pointermove', (e) => {
+        if (raf) return;
+        raf = window.requestAnimationFrame(() => {
+          raf = 0;
+          const r = el.getBoundingClientRect();
+          const tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          el.style.setProperty('--tx', tx.toFixed(3));
+          el.style.setProperty('--ty', ty.toFixed(3));
+        });
+      });
+      el.addEventListener('pointerleave', () => {
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--tx', '0');
+        el.style.setProperty('--ty', '0');
+      });
+    };
+    document.querySelectorAll('.project-gallery-card, .hero-photo-frame').forEach(bindTilt);
+
+    // Magnetic buttons
+    const bindMagnet = (el, strength) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        el.style.setProperty('--mag-x', `${(dx * strength).toFixed(2)}px`);
+        el.style.setProperty('--mag-y', `${(dy * strength * 1.4).toFixed(2)}px`);
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--mag-x', '0px');
+        el.style.setProperty('--mag-y', '0px');
+      });
+    };
+    document.querySelectorAll('.hero-cta .btn-glass, .btn-glass-resume, .freelance-actions .btn-glass, .form-submit-glass')
+      .forEach((el) => bindMagnet(el, 0.16));
+  }
+
+  function initRipples() {
+    document.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      const btn = e.target.closest('.btn-glass');
+      if (btn) {
+        const r = btn.getBoundingClientRect();
+        const dot = document.createElement('span');
+        dot.className = 'press-ripple';
+        dot.style.left = `${e.clientX - r.left}px`;
+        dot.style.top = `${e.clientY - r.top}px`;
+        dot.style.setProperty('--ripple-scale', String(Math.ceil((Math.max(r.width, r.height) * 2.4) / 12)));
+        btn.appendChild(dot);
+        dot.addEventListener('animationend', () => dot.remove(), { once: true });
+        return;
+      }
+
+      if (reduceMotion()) return;
+      const interactive = e.target.closest('a, button, input, textarea, select, label, iframe, .liquid-glass, .logo, .app-nav-pill, .mobile-dock, .project-modal-backdrop');
+      if (interactive) return;
+      [0, 1].forEach((i) => {
+        const ring = document.createElement('span');
+        ring.className = i ? 'water-ripple is-echo' : 'water-ripple';
+        ring.style.left = `${e.clientX}px`;
+        ring.style.top = `${e.clientY}px`;
+        document.body.appendChild(ring);
+        window.setTimeout(() => ring.remove(), 1200);
+      });
+    }, { passive: true });
+  }
+
+  /* ======================================================================
+     AMBIENT WATER — light pool follows the pointer, pools drift in parallax
+     ====================================================================== */
+  function initAmbient() {
+    const light = document.querySelector('.ambient-light');
+    const field = document.querySelector('.ambient-field');
+    if (!light || !field || !finePointer.matches || reduceMotion()) return;
+
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.4;
+    let x = targetX;
+    let y = targetY;
+    let running = false;
+
+    const loop = () => {
+      x += (targetX - x) * 0.09;
+      y += (targetY - y) * 0.09;
+      light.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      const px = ((x / window.innerWidth) - 0.5) * -28;
+      const py = ((y / window.innerHeight) - 0.5) * -20;
+      field.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
+      if (Math.abs(targetX - x) + Math.abs(targetY - y) > 0.4) {
+        window.requestAnimationFrame(loop);
+      } else {
+        running = false;
+      }
+    };
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      document.documentElement.classList.add('has-pointer');
+      if (!running) {
+        running = true;
+        window.requestAnimationFrame(loop);
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => document.documentElement.classList.remove('has-pointer'));
+  }
+
+  /* ======================================================================
+     SCROLL STATES — dock condenses while reading, expands on scroll up
+     ====================================================================== */
+  function initScrollStates() {
+    let lastTop = 0;
+    let ticking = false;
+    document.addEventListener('scroll', (e) => {
+      const el = e.target;
+      if (!(el instanceof Element) || !el.classList.contains('app-view-scroll')) return;
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        const top = el.scrollTop;
+        const delta = top - lastTop;
+        if (top > 60 && delta > 3) document.body.classList.add('is-scrolling-down');
+        else if (delta < -3 || top <= 60) document.body.classList.remove('is-scrolling-down');
+        document.body.classList.toggle('is-scrolled', top > 6);
+        lastTop = top;
+      });
+    }, { capture: true, passive: true });
   }
 
   function initCopyEmail() {
@@ -856,4 +1316,24 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  /* ======================================================================
+     BOOT
+     ====================================================================== */
+  document.documentElement.classList.add('js-motion');
+  prepareReveal();
+  const routerApi = initAppRouter();
+  initLoader(() => routerApi.revealCurrent());
+  initTypingHeadline();
+  initAboutSubnav(routerApi);
+  initSkillsFilter();
+  initProjectFilters();
+  initProjectModal();
+  initResumeModal();
+  initCopyEmail();
+  initContactForm();
+  initPointerFX();
+  initRipples();
+  initAmbient();
+  initScrollStates();
 });
