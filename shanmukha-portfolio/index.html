@@ -131,18 +131,8 @@
 
   <!-- Ambient Backdrop: soft drifting light & pointer glow -->
   <div class="liquid-ambient" aria-hidden="true">
-    <div class="ambient-field">
-      <div class="ambient-orb orb-1"></div>
-      <div class="ambient-orb orb-2"></div>
-      <div class="ambient-orb orb-3"></div>
-      <div class="ambient-orb orb-4"></div>
-      <div class="ambient-orb orb-5"></div>
-      <div class="ambient-orb orb-6"></div>
-    </div>
+    <div class="ambient-field"></div>
     <div class="ambient-light"></div>
-    <div class="glass-orb glass-orb-1"></div>
-    <div class="glass-orb glass-orb-2"></div>
-    <div class="glass-orb glass-orb-3"></div>
   </div>
 
   <!-- Loader -->
@@ -204,10 +194,6 @@
             <i class="fas fa-file-lines" aria-hidden="true"></i>
             <span>View Resume</span>
           </button>
-          <a href="./Marella_Shanmukha_Reddy_Resume.pdf" download="Marella_Shanmukha_Reddy_Resume.pdf" class="btn-glass btn-glass-secondary btn-glass-download" id="download-resume-btn" aria-label="Download Resume">
-            <i class="fas fa-download" aria-hidden="true"></i>
-            <span>Download</span>
-          </a>
         </div>
       </div>
     </header>
@@ -259,8 +245,6 @@
             <!-- Right Column: Prominent Uncropped Liquid Glass Portrait -->
             <div class="hero-visual-column animate-6">
               <div class="hero-photo-frame liquid-glass">
-                <span class="hero-float hero-float-1" aria-hidden="true"><b><i class="fas fa-code"></i></b>Full-Stack</span>
-                <span class="hero-float hero-float-2" aria-hidden="true"><b><i class="fas fa-wand-magic-sparkles"></i></b>Applied AI</span>
                 <div class="photo-inner-mat">
                   <img src="images/mesangi.jpg" alt="Marella Shanmukha Reddy — Full-Stack Developer and Applied AI portrait" class="profile-img-uncropped" loading="eager" fetchpriority="high">
                 </div>
@@ -1214,6 +1198,10 @@
           </div>
         </div>
         <div class="resume-modal-controls">
+          <a href="./Marella_Shanmukha_Reddy_Resume.pdf" download="Marella_Shanmukha_Reddy_Resume.pdf" class="btn-glass btn-glass-primary btn-xs resume-download-btn" id="resume-download-btn">
+            <i class="fas fa-download" aria-hidden="true"></i>
+            <span>Download</span>
+          </a>
           <button type="button" class="project-modal-close resume-modal-close" id="resume-modal-close" aria-label="Close resume viewer">
             <i class="fas fa-xmark" aria-hidden="true"></i>
           </button>

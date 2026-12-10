@@ -4,8 +4,8 @@
   "description": "Official portfolio of Marella Shanmukha Reddy — Full-Stack Developer & Applied AI.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF7F0",
-  "theme_color": "#FAF7F0",
+  "background_color": "#F5F7FC",
+  "theme_color": "#F5F7FC",
   "icons": [
     {
       "src": "/images/icon-192.png",
