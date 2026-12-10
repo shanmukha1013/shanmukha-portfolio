@@ -418,12 +418,6 @@ document.addEventListener('DOMContentLoaded', () => {
         body.classList.add('is-launched');
       }
       onDone();
-      window.setTimeout(() => {
-        const island = document.querySelector('.photo-island');
-        if (!island || reduceMotion()) return;
-        island.classList.add('is-live');
-        window.setTimeout(() => island.classList.remove('is-live'), 2400);
-      }, 900);
       if (loader) window.setTimeout(() => loader.remove(), 1000);
     };
 
@@ -1053,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.style.setProperty('--ty', '0');
       });
     };
-    document.querySelectorAll('.project-gallery-card, .hero-photo-frame').forEach(bindTilt);
+    document.querySelectorAll('.project-gallery-card').forEach(bindTilt);
 
     // Magnetic buttons
     const bindMagnet = (el, strength) => {
