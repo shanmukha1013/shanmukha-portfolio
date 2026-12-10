@@ -918,6 +918,7 @@ document.addEventListener('DOMContentLoaded', () => {
         span.textContent = t;
         techEl.appendChild(span);
       });
+      decorateTechChips(techEl);
 
       actionsEl.innerHTML = `
         <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass btn-glass-primary btn-sm">
@@ -965,6 +966,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const sheet = modal.querySelector('.resume-modal-sheet');
 
     const openResume = (trigger) => {
+      const pdfUrl = frame && frame.dataset.src ? frame.dataset.src.split('#')[0] : './Marella_Shanmukha_Reddy_Resume.pdf';
+      if (window.matchMedia('(max-width: 640px)').matches || navigator.pdfViewerEnabled === false) {
+        window.open(pdfUrl, '_blank', 'noopener');
+        return;
+      }
       if (frame && frame.getAttribute('src') === 'about:blank' && frame.dataset.src) {
         frame.setAttribute('src', frame.dataset.src);
       }
@@ -1063,7 +1069,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.style.setProperty('--mag-y', '0px');
       });
     };
-    document.querySelectorAll('.hero-cta .btn-glass, .btn-glass-resume, .freelance-actions .btn-glass, .form-submit-glass')
+    document.querySelectorAll('.hero-cta .btn-glass, .nav-actions .btn-glass, .freelance-actions .btn-glass, .form-submit-glass')
       .forEach((el) => bindMagnet(el, 0.16));
   }
 
@@ -1312,6 +1318,55 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ======================================================================
+     OFFICIAL TECHNOLOGY LOGOS for tech capsules
+     ====================================================================== */
+  const TECH_LOGOS = [
+    [/^react/i, 'devicon-react-original colored'],
+    [/^next\.?js/i, 'devicon-nextjs-plain'],
+    [/^node\.?js/i, 'devicon-nodejs-plain colored'],
+    [/^express/i, 'devicon-express-original'],
+    [/^mongodb/i, 'devicon-mongodb-plain colored'],
+    [/^mongoose/i, 'devicon-mongoose-original colored'],
+    [/^socket\.io/i, 'devicon-socketio-original'],
+    [/^tailwind/i, 'devicon-tailwindcss-original colored'],
+    [/^typescript/i, 'devicon-typescript-plain colored'],
+    [/^python/i, 'devicon-python-plain colored'],
+    [/^fastapi/i, 'devicon-fastapi-plain colored'],
+    [/^postgresql|^pg$/i, 'devicon-postgresql-plain colored'],
+    [/^sqlalchemy/i, 'devicon-sqlalchemy-plain colored'],
+    [/^sqlite/i, 'devicon-sqlite-plain colored'],
+    [/^docker/i, 'devicon-docker-plain colored'],
+    [/javascript|^es modules/i, 'devicon-javascript-plain colored'],
+    [/^three\.js/i, 'devicon-threejs-original'],
+    [/^vite/i, 'devicon-vitejs-plain colored'],
+    [/^html/i, 'devicon-html5-plain colored'],
+    [/^css$/i, 'devicon-css3-plain colored'],
+    [/^vercel/i, 'devicon-vercel-original'],
+    [/^numpy/i, 'devicon-numpy-plain colored'],
+    [/^scikit-learn/i, 'devicon-scikitlearn-plain colored'],
+    [/^pytest/i, 'devicon-pytest-plain colored'],
+    [/^framer motion/i, 'devicon-framermotion-original'],
+    [/^redis/i, 'devicon-redis-plain colored'],
+    [/^supabase/i, 'devicon-supabase-plain colored'],
+    [/whatsapp/i, 'fab fa-whatsapp tech-whatsapp'],
+    [/^google gemini|^gemini/i, 'fab fa-google tech-google']
+  ];
+
+  function decorateTechChips(root) {
+    (root || document).querySelectorAll('.project-tech-chips span').forEach((chip) => {
+      if (chip.dataset.logo) return;
+      chip.dataset.logo = '1';
+      const name = chip.textContent.trim();
+      const match = TECH_LOGOS.find(([re]) => re.test(name));
+      if (!match) return;
+      const icon = document.createElement('i');
+      icon.className = match[1];
+      icon.setAttribute('aria-hidden', 'true');
+      chip.insertBefore(icon, chip.firstChild);
+    });
+  }
+
+  /* ======================================================================
      BOOT
      ====================================================================== */
   document.documentElement.classList.add('js-motion');
@@ -1330,4 +1385,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initRipples();
   initAmbient();
   initScrollStates();
+  decorateTechChips();
 });

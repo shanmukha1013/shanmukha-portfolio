@@ -7,7 +7,7 @@
   <meta name="description" content="Official portfolio of Marella Shanmukha Reddy, a Full-Stack Developer and Applied AI enthusiast from Hyderabad, India. Explore software projects, AI applications, engineering experience, technical skills and freelance development.">
   <meta name="author" content="Marella Shanmukha Reddy">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#F4F5F8">
+  <meta name="theme-color" content="#F5F7FC">
   <link rel="canonical" href="https://shanmukha-portfolio-six.vercel.app/">
 
   <!-- Google Search Console: paste meta verification tag below when verifying via HTML Tag method -->
@@ -140,6 +140,9 @@
       <div class="ambient-orb orb-6"></div>
     </div>
     <div class="ambient-light"></div>
+    <div class="glass-orb glass-orb-1"></div>
+    <div class="glass-orb glass-orb-2"></div>
+    <div class="glass-orb glass-orb-3"></div>
   </div>
 
   <!-- Loader -->
@@ -197,10 +200,14 @@
 
         <!-- Single Compact Global Resume Trigger -->
         <div class="nav-actions">
-          <button type="button" class="btn-glass btn-glass-resume" id="open-resume-btn" data-open-resume aria-label="Open Resume Viewer">
+          <button type="button" class="btn-glass btn-glass-secondary btn-glass-resume" id="open-resume-btn" data-open-resume aria-label="View Resume">
             <i class="fas fa-file-lines" aria-hidden="true"></i>
-            <span>Resume</span>
+            <span>View Resume</span>
           </button>
+          <a href="./Marella_Shanmukha_Reddy_Resume.pdf" download="Marella_Shanmukha_Reddy_Resume.pdf" class="btn-glass btn-glass-secondary btn-glass-download" id="download-resume-btn" aria-label="Download Resume">
+            <i class="fas fa-download" aria-hidden="true"></i>
+            <span>Download</span>
+          </a>
         </div>
       </div>
     </header>
@@ -252,6 +259,8 @@
             <!-- Right Column: Prominent Uncropped Liquid Glass Portrait -->
             <div class="hero-visual-column animate-6">
               <div class="hero-photo-frame liquid-glass">
+                <span class="hero-float hero-float-1" aria-hidden="true"><b><i class="fas fa-code"></i></b>Full-Stack</span>
+                <span class="hero-float hero-float-2" aria-hidden="true"><b><i class="fas fa-wand-magic-sparkles"></i></b>Applied AI</span>
                 <div class="photo-inner-mat">
                   <img src="images/mesangi.jpg" alt="Marella Shanmukha Reddy — Full-Stack Developer and Applied AI portrait" class="profile-img-uncropped" loading="eager" fetchpriority="high">
                 </div>
@@ -428,15 +437,14 @@
                 <button type="button" class="skill-filter-btn" data-skill-filter="programming" role="tab" aria-selected="false">Programming</button>
                 <button type="button" class="skill-filter-btn" data-skill-filter="frontend" role="tab" aria-selected="false">Frontend</button>
                 <button type="button" class="skill-filter-btn" data-skill-filter="backend" role="tab" aria-selected="false">Backend</button>
+                <button type="button" class="skill-filter-btn" data-skill-filter="ai" role="tab" aria-selected="false">AI</button>
                 <button type="button" class="skill-filter-btn" data-skill-filter="databases" role="tab" aria-selected="false">Databases</button>
-                <button type="button" class="skill-filter-btn" data-skill-filter="ai" role="tab" aria-selected="false">AI &amp; GenAI</button>
                 <button type="button" class="skill-filter-btn" data-skill-filter="tools" role="tab" aria-selected="false">Tools</button>
               </div>
             </div>
 
             <div class="skills-glass-grid" id="skills-grid">
 
-              <!-- Programming -->
               <div class="liquid-glass skill-glass-panel" data-skill-cat="programming">
                 <div class="skill-panel-head">
                   <span class="skill-panel-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
@@ -449,24 +457,19 @@
                 </div>
               </div>
 
-              <!-- Frontend & UI/UX -->
               <div class="liquid-glass skill-glass-panel" data-skill-cat="frontend">
                 <div class="skill-panel-head">
                   <span class="skill-panel-icon"><i class="fas fa-palette" aria-hidden="true"></i></span>
-                  <h3 class="skill-panel-title">Frontend &amp; UI/UX</h3>
+                  <h3 class="skill-panel-title">Frontend</h3>
                 </div>
                 <div class="skill-chip-list">
+                  <span class="skill-chip"><i class="devicon-react-original" aria-hidden="true"></i> React.js</span>
+                  <span class="skill-chip"><i class="devicon-tailwindcss-original" aria-hidden="true"></i> Tailwind CSS</span>
                   <span class="skill-chip"><i class="devicon-html5-plain" aria-hidden="true"></i> HTML</span>
                   <span class="skill-chip"><i class="devicon-css3-plain" aria-hidden="true"></i> CSS</span>
-                  <span class="skill-chip"><i class="devicon-react-original" aria-hidden="true"></i> React.js</span>
-                  <span class="skill-chip"><i class="devicon-nextjs-plain" aria-hidden="true"></i> Next.js</span>
-                  <span class="skill-chip"><i class="devicon-tailwindcss-original" aria-hidden="true"></i> Tailwind CSS</span>
-                  <span class="skill-chip"><i class="fas fa-mobile-screen" aria-hidden="true"></i> Responsive Web Design</span>
-                  <span class="skill-chip"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> UI/UX Implementation</span>
                 </div>
               </div>
 
-              <!-- Backend -->
               <div class="liquid-glass skill-glass-panel" data-skill-cat="backend">
                 <div class="skill-panel-head">
                   <span class="skill-panel-icon"><i class="fas fa-server" aria-hidden="true"></i></span>
@@ -480,10 +483,22 @@
                 </div>
               </div>
 
-              <!-- Databases -->
+              <div class="liquid-glass skill-glass-panel" data-skill-cat="ai">
+                <div class="skill-panel-head">
+                  <span class="skill-panel-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
+                  <h3 class="skill-panel-title">AI</h3>
+                </div>
+                <div class="skill-chip-list">
+                  <span class="skill-chip"><i class="fas fa-microchip" aria-hidden="true"></i> LLMs</span>
+                  <span class="skill-chip"><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> RAG</span>
+                  <span class="skill-chip"><i class="fas fa-vector-square" aria-hidden="true"></i> Embeddings</span>
+                  <span class="skill-chip"><i class="fas fa-terminal" aria-hidden="true"></i> Prompt Engineering</span>
+                </div>
+              </div>
+
               <div class="liquid-glass skill-glass-panel" data-skill-cat="databases">
                 <div class="skill-panel-head">
-                  <span class="skill-panel-icon"><i class="fas fa-hard-drive" aria-hidden="true"></i></span>
+                  <span class="skill-panel-icon"><i class="fas fa-database" aria-hidden="true"></i></span>
                   <h3 class="skill-panel-title">Databases</h3>
                 </div>
                 <div class="skill-chip-list">
@@ -494,32 +509,17 @@
                 </div>
               </div>
 
-              <!-- AI & Generative AI -->
-              <div class="liquid-glass skill-glass-panel" data-skill-cat="ai">
-                <div class="skill-panel-head">
-                  <span class="skill-panel-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
-                  <h3 class="skill-panel-title">AI &amp; Generative AI</h3>
-                </div>
-                <div class="skill-chip-list">
-                  <span class="skill-chip"><i class="fas fa-microchip" aria-hidden="true"></i> LLMs</span>
-                  <span class="skill-chip"><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> RAG</span>
-                  <span class="skill-chip"><i class="fas fa-vector-square" aria-hidden="true"></i> Embeddings</span>
-                  <span class="skill-chip"><i class="fas fa-terminal" aria-hidden="true"></i> Prompt Engineering</span>
-                </div>
-              </div>
-
-              <!-- Tools & Deployment -->
               <div class="liquid-glass skill-glass-panel" data-skill-cat="tools">
                 <div class="skill-panel-head">
                   <span class="skill-panel-icon"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i></span>
-                  <h3 class="skill-panel-title">Tools &amp; Deployment</h3>
+                  <h3 class="skill-panel-title">Tools</h3>
                 </div>
                 <div class="skill-chip-list">
                   <span class="skill-chip"><i class="devicon-git-plain" aria-hidden="true"></i> Git</span>
                   <span class="skill-chip"><i class="devicon-github-original" aria-hidden="true"></i> GitHub</span>
                   <span class="skill-chip"><i class="devicon-docker-plain" aria-hidden="true"></i> Docker</span>
                   <span class="skill-chip"><i class="devicon-vercel-original" aria-hidden="true"></i> Vercel</span>
-                  <span class="skill-chip"><i class="fas fa-rocket" aria-hidden="true"></i> Render</span>
+                  <span class="skill-chip"><svg class="skill-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263.007c-3.121-.147-5.744 2.109-6.192 5.082-.018.138-.045.272-.067.405-.696 3.703-3.936 6.507-7.827 6.507-1.388 0-2.691-.356-3.825-.979a.2024.2024 0 0 0-.302.178V24H12v-8.999c0-1.656 1.338-3 2.987-3h2.988c3.382 0 6.103-2.817 5.97-6.244-.12-3.084-2.61-5.603-5.682-5.75"/></svg> Render</span>
                 </div>
               </div>
 
@@ -1119,8 +1119,6 @@
                   <a href="https://github.com/shanmukha1013" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="footer-dot-v4">&bull;</span>
                   <a href="https://www.linkedin.com/in/marellashanmukhareddy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                  <span class="footer-dot-v4">&bull;</span>
-                  <button type="button" class="footer-resume-trigger" data-open-resume>Resume</button>
                 </div>
                 <p class="footer-credit-v4">Full-Stack Developer &bull; Applied AI &bull; Hyderabad, India</p>
               </div>
@@ -1216,14 +1214,6 @@
           </div>
         </div>
         <div class="resume-modal-controls">
-          <a href="./Marella_Shanmukha_Reddy_Resume.pdf" download="Marella_Shanmukha_Reddy_Resume.pdf" class="btn-glass btn-glass-primary btn-xs" id="resume-download-btn">
-            <i class="fas fa-download" aria-hidden="true"></i>
-            <span>Download PDF</span>
-          </a>
-          <a href="./Marella_Shanmukha_Reddy_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-glass btn-glass-secondary btn-xs" aria-label="Open Resume PDF in new tab">
-            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            <span class="btn-label-desktop">New Tab</span>
-          </a>
           <button type="button" class="project-modal-close resume-modal-close" id="resume-modal-close" aria-label="Close resume viewer">
             <i class="fas fa-xmark" aria-hidden="true"></i>
           </button>
@@ -1238,12 +1228,6 @@
           title="Marella Shanmukha Reddy Resume PDF"
           class="resume-pdf-frame"
         ></iframe>
-        <div class="resume-mobile-fallback">
-          <p>If your mobile browser does not display embedded PDFs inline, use Download PDF above or open it directly:</p>
-          <a href="./Marella_Shanmukha_Reddy_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-glass btn-glass-secondary btn-xs">
-            <i class="fas fa-eye" aria-hidden="true"></i> Open PDF Directly
-          </a>
-        </div>
       </div>
     </div>
   </div>
