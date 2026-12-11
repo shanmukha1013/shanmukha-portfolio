@@ -3056,7 +3056,7 @@ body.subpage .app-topbar .nav-actions .btn-glass { --btn-h: 50px; }
    low and a pearl veil keeps headings crisp while the colour still glows
    through the glass */
 @media (max-width: 960px) {
-  .ambient-field { background-position: 38% 70%; }
+  .ambient-field { background-position: 50% 58%; }
   .liquid-ambient::after {
     content: '';
     position: absolute;
@@ -3108,23 +3108,9 @@ body.subpage .app-topbar .nav-actions .btn-glass { --btn-h: 50px; }
 html { background: var(--navy-900); color-scheme: dark; }
 ::selection { background: rgba(100, 181, 246, 0.38); color: #FFFFFF; }
 
-/* ---------- Backdrop: depth + drifting water light ---------- */
-.liquid-ambient { background: var(--navy-900); }
-
-.ambient-field::after {
-  content: '';
-  position: absolute;
-  inset: -4%;
-  background: url("../images/caustics.svg") 50% 0 / cover no-repeat;
-  opacity: 0.17;
-  mix-blend-mode: screen;
-  animation: causticDrift 32s ease-in-out infinite alternate;
-}
-
-@keyframes causticDrift {
-  0%   { translate: 0 0; scale: 1.04; }
-  100% { translate: 2.2% -1.6%; scale: 1.1; }
-}
+/* ---------- Backdrop: calm midnight depth, two soft lights, one horizon arc ---------- */
+.liquid-ambient { background: #0A111D; }
+.ambient-field { background-position: 50% 50%; }
 
 .ambient-light {
   width: 640px;
